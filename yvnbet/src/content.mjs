@@ -1,3 +1,5 @@
+import { routeFor } from "./routes.mjs";
+
 export const languages = ["ru", "hy", "en"];
 export const tr = (ru, hy, en) => ({ ru, hy, en });
 const same = (s) => tr(s, s, s);
@@ -774,6 +776,49 @@ export function publicContent(c) {
       out.categories.some((p) => p.id === g.category),
   );
   out.promotions = out.promotions.filter((p) => activePromotion(p));
+  return out;
+}
+
+// Keep the initial HTML compact even for very large catalogs. The browser loads
+// the complete public catalog from /api/content after the first render, so search,
+// provider pages and the unpaginated catalog retain their existing behaviour.
+export function pageContent(c, path, gameLimit = 30) {
+  const route = routeFor(path, c);
+  const out = structuredClone(c);
+  const gameCounts = new Map();
+  for (const game of c.games)
+    gameCounts.set(game.provider, (gameCounts.get(game.provider) || 0) + 1);
+  out.providers = out.providers.map((provider) => ({
+    ...provider,
+    gameCount: gameCounts.get(provider.id) || 0,
+  }));
+
+  let candidates = [];
+  if (route.section === "home") {
+    const selected = new Map();
+    const add = (game) => {
+      if (game && selected.size < gameLimit) selected.set(game.id, game);
+    };
+    c.games.filter((game) => game.featured).forEach(add);
+    c.games.filter((game) => game.priority).forEach(add);
+    for (const provider of c.providers)
+      add(c.games.find((game) => game.provider === provider.id));
+    c.games.forEach(add);
+    candidates = [...selected.values()];
+  } else if (route.section === "games" && route.item) {
+    candidates = [route.item];
+  } else if (route.section === "providers" && route.item) {
+    candidates = c.games.filter((game) => game.provider === route.item.id);
+  } else if (route.section === "slots") {
+    const slots = c.categories.find((category) => category.slug === "slots");
+    candidates = c.games.filter((game) => !slots || game.category === slots.id);
+  } else if (route.section === "categories" && route.item) {
+    candidates = c.games.filter((game) => game.category === route.item.id);
+  }
+
+  out.pageGameCount = candidates.length;
+  out.games = candidates.slice(0, gameLimit);
+  out.partialContent = out.games.length < c.games.length;
   return out;
 }
 

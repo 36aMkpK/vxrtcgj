@@ -17,6 +17,7 @@ import {
   upgradeSlotSlides,
   telegramContact,
   publicContent,
+  pageContent,
   activePromotion,
   upgradeSearchAndGames,
   upgradeFeaturedIcons,
@@ -45,6 +46,12 @@ test("CMS accepts variable collections and rejects broken provider/category refe
   const c = clone();
   c.games.push({ ...c.games[0], id: "another", slug: "another" });
   assert.equal(validateContent(c).games.length, 7);
+  c.games = Array.from({ length: 1005 }, (_, index) => ({
+    ...structuredClone(c.games[0]),
+    id: `game-${index}`,
+    slug: `game-${index}`,
+  }));
+  assert.equal(validateContent(c).games.length, 1005);
   c.providers = [];
   assert.throws(() => validateContent(c), /провайдер/);
 });
@@ -136,6 +143,26 @@ test("public content excludes drafts, disabled providers, future/expired promoti
     }),
     false,
   );
+});
+test("large catalogs use a compact route bootstrap with accurate totals", () => {
+  const c = clone();
+  c.games = Array.from({ length: 1200 }, (_, index) => ({
+    ...structuredClone(c.games[index % c.games.length]),
+    id: `large-game-${index}`,
+    slug: `large-game-${index}`,
+  }));
+  const publicCatalog = publicContent(c);
+  const home = pageContent(publicCatalog, "/ru");
+  const slots = pageContent(publicCatalog, "/ru/slots");
+  assert.equal(home.games.length, 30);
+  assert.equal(home.partialContent, true);
+  assert.equal(slots.games.length, 30);
+  assert.equal(slots.pageGameCount, 1200);
+  assert.equal(
+    slots.providers.reduce((sum, provider) => sum + provider.gameCount, 0),
+    1200,
+  );
+  assert.ok(Buffer.byteLength(JSON.stringify(home)) < 75 * 1024);
 });
 test("SEO escapes metadata and JSON-LD and emits route-specific multilingual links", () => {
   const c = clone();

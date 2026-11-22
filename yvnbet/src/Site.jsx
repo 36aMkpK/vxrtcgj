@@ -1,5 +1,5 @@
 import useEmblaCarousel from "embla-carousel-react";
-import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
   Home,
   Gift,
@@ -16,7 +16,6 @@ import {
   Smartphone,
   Sparkles,
   CheckCircle2,
-  Crown,
   Gamepad2,
   Dices,
 } from "lucide-react";
@@ -36,10 +35,11 @@ const icons = {
   help: Headphones,
 };
 export default function Site({ content, path }) {
-  const [c] = useState(() => {
-    const random = seededRandom(visitSeed());
+  const seed = useRef(visitSeed()).current;
+  const c = useMemo(() => {
+    const random = seededRandom(seed);
     return { ...content, games: orderGames(content.games, random), providers: orderProviders(content.providers, random) };
-  });
+  }, [content, seed]);
   const route = routeFor(path, c),
     { lang, section, item, valid } = route,
     t = c.interface[lang],
@@ -104,7 +104,7 @@ export default function Site({ content, path }) {
   if (c.settings.maintenance) return (
     <main className="maintenance-page">
       <img className="maintenance-brand" src={c.settings.logo} alt={c.settings.brand} />
-      <img className="maintenance-lion" src={c.settings.lion} alt="" />
+      <img className="maintenance-lion" src={c.settings.lion} alt={`${c.settings.brand}: ${L(c.settings.maintenanceTitle)}`} />
       <h1>{L(c.settings.maintenanceTitle)}</h1>
       <p>{L(c.settings.maintenanceText)}</p>
       <a className="button" href={telegramContact(c.settings, "maintenance", L(c.settings.telegramText))} target="_blank" rel="noreferrer">
@@ -181,7 +181,7 @@ export default function Site({ content, path }) {
           key={p.id}
           href={href("promotions/" + p.slug)}
         >
-          <img src={p.image} alt="" loading="lazy" width="600" height="360" />
+          <img src={p.image} alt={L(p.title)} loading="lazy" width="600" height="360" />
           <div>
             <span className="eyebrow">{t[p.kind]}</span>
             <h3>{L(p.title)}</h3>
@@ -306,17 +306,16 @@ export default function Site({ content, path }) {
                   <>
                     {section === "home" && (
                       <>
-                        {!c.slides.length && (
-                          <section className="page-heading">
-                            <h1>{t.collection}</h1>
-                          </section>
-                        )}
+                        <h1 className="visually-hidden">
+                          {L(c.seo.home.title) || t.collection}
+                        </h1>
                         <Slider
                           slides={c.slides}
                           L={L}
                           t={t}
                           seconds={c.settings.sliderSeconds}
                           localizedUrl={localizedUrl}
+                          headingTag="h2"
                         />
                         <div className="hero-actions">
                           <button
@@ -466,7 +465,7 @@ export default function Site({ content, path }) {
                     )}
                     {section === "promotions" && item && (
                       <article className="detail">
-                        <img className="detail-art" src={item.image} alt="" />
+                        <img className="detail-art" src={item.image} alt={L(item.title)} />
                         <div>
                           <span className="eyebrow">{t[item.kind]}</span>
                           <h1>{L(item.title)}</h1>
@@ -540,7 +539,7 @@ export default function Site({ content, path }) {
                       <section className="app-page">
                         <div className="app-symbol">
                           <Smartphone size={130} />
-                          <img src={c.settings.lion} alt="" />
+                          <img src={c.settings.lion} alt={L(item.title)} />
                         </div>
                         <div>
                           <span className="eyebrow">{t.app}</span>
@@ -596,7 +595,7 @@ export default function Site({ content, path }) {
                         src={`/images/crypto-${currency}.webp`}
                         width="32"
                         height="32"
-                        alt=""
+                        alt={currency.toUpperCase()}
                         loading="lazy"
                       />
                       <strong>{currency.toUpperCase()}</strong>
@@ -628,7 +627,7 @@ export default function Site({ content, path }) {
       {ageBlocked && (
         <Modal title={denied ? "18+" : t.age}>
           <div className="age-content">
-            <img className="age-lion" src="/images/lion-age.webp" alt="" />
+            <img className="age-lion" src="/images/lion-age.webp" alt={`${c.settings.brand} 18+`} />
             <p>{denied ? t.denied : t.ageText}</p>
             {denied ? (
               <button className="button quiet" onClick={() => setDenied(false)}>
@@ -915,9 +914,9 @@ function ProviderDirectory({ c, L, t, href }) {
     <label className="search"><Search size={18} /><input aria-label={t.providers} placeholder={t.providers} value={search} onChange={e => setSearch(e.target.value)} /></label>
     <div className="provider-directory-grid">
       {providers.map(provider => <a className="provider-directory-card" key={provider.id} href={href("providers/" + provider.slug) + "#catalog"}>
-        <span className="provider-tile">{provider.logo ? <img src={provider.logo} alt="" loading="lazy" /> : <Gamepad2 size={32} />}</span>
+        <span className="provider-tile">{provider.logo ? <img src={provider.logo} alt={L(provider.title)} loading="lazy" /> : <Gamepad2 size={32} />}</span>
         <span>{L(provider.title)}</span>
-        <span className="count">{c.games.filter(game => game.provider === provider.id).length}</span>
+        <span className="count">{provider.gameCount ?? c.games.filter(game => game.provider === provider.id).length}</span>
       </a>)}
     </div>
     {!providers.length && <p className="empty">{t.empty}</p>}
@@ -966,7 +965,7 @@ function Catalog({ c, t, L, provider, category, label, href, card }) {
       <div className="catalog-controls">
         <span className="catalog-label">
           {label}
-          <span className="count">{games.length}</span>
+          <span className="count">{c.pageGameCount ?? games.length}</span>
         </span>
       </div>
       <div className="catalog-discovery">
@@ -1160,7 +1159,7 @@ function Random({ c, t, L, href, onGameClick }) {
                   const selected = result && i === reel.target;
                   const art = (
                     <>
-                      <img src={g.image} alt="" draggable="false" />
+                      <img src={g.image} alt={L(g.title)} draggable="false" />
                       <span className="visually-hidden">{L(g.title)}</span>
                     </>
                   );
@@ -1219,7 +1218,7 @@ function Random({ c, t, L, href, onGameClick }) {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <img src={result.image} alt="" />
+                  <img src={result.image} alt={L(result.title)} />
                   <span>{L(result.title)}</span>
                   <ArrowUpRight size={18} />
                 </a>
@@ -1228,7 +1227,7 @@ function Random({ c, t, L, href, onGameClick }) {
                   className="winner-summary"
                   onClick={() => setShowResult(true)}
                 >
-                  <img src={result.image} alt="" />
+                  <img src={result.image} alt={L(result.title)} />
                   <span>{L(result.title)}</span>
                   <Play size={18} />
                 </button>
@@ -1488,7 +1487,7 @@ function ProviderRail({ providers, L, t, href, selected, onSelect }) {
                 src="/images/providers-all.png"
                 width="35"
                 height="35"
-                alt=""
+                alt={t.allProviders || t.providers}
                 draggable="false"
               />
             </span>
@@ -1501,7 +1500,7 @@ function ProviderRail({ providers, L, t, href, selected, onSelect }) {
                 src="/images/providers-all.png"
                 width="35"
                 height="35"
-                alt=""
+                alt={t.allProviders || t.providers}
                 draggable="false"
               />
             </span>
@@ -1640,7 +1639,7 @@ function ProviderGames({ provider, games, card, L, t, href }) {
       <div className="section-heading">
         <h2>
           {L(provider.title)}
-          <span className="count">{games.length}</span>
+          <span className="count">{provider.gameCount ?? games.length}</span>
         </h2>
         <div className="game-row-actions">
           <a

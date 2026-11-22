@@ -59,7 +59,7 @@ export default function PhoneInput({ value, onChange, t, lang }) {
         >
           <img
             src={`/images/flag-${value.country}.svg`}
-            alt=""
+            alt={selectedName}
             width="24"
             height="18"
           />
@@ -143,7 +143,7 @@ export default function PhoneInput({ value, onChange, t, lang }) {
               >
                 <img
                   src={`/images/flag-${c.code}.svg`}
-                  alt=""
+                  alt={c.name}
                   loading="lazy"
                   width="24"
                   height="18"

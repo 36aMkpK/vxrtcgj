@@ -80,7 +80,10 @@ const date = z
         new Date(s).toISOString().slice(0, 10) === s),
     "Дата: YYYY-MM-DD",
   );
-const list = (s) => z.array(z.strictObject({ ...base, ...s })).max(1000);
+const list = (s, maximum = 1000) => {
+  const schema = z.array(z.strictObject({ ...base, ...s }));
+  return maximum === null ? schema : schema.max(maximum);
+};
 export const contentSchema = z.strictObject({
   version: z.literal(2),
   settings: z.strictObject({
@@ -149,7 +152,7 @@ export const contentSchema = z.strictObject({
     featuredOrder: z.number().int().min(1).max(10000),
     featuredIcon: z.string().max(16),
     indexable: z.boolean(),
-  }),
+  }, null),
   slides: list({ mobileImage: image, mobileImageRu: image, mobileImageHy: image, mobileImageEn: image, image, imageRu: image, imageHy: image, imageEn: image, showText: z.boolean(), label: local, button: local, url }),
   slotSlides: list({ mobileImage: image, mobileImageRu: image, mobileImageHy: image, mobileImageEn: image, image, imageRu: image, imageHy: image, imageEn: image, showText: z.boolean(), label: local, button: local, url }),
   promotions: list({

@@ -191,6 +191,10 @@ test("production HTTP: auth, RBAC, CSRF, concurrent editing, encrypted leads, SS
     const homeHtml = await (await call("/hy")).text();
     assert.match(homeHtml, /class="bottom-nav"/);
     const publicHome = homeHtml.split('id="site-data"')[0];
+    assert.equal((publicHome.match(/<h1\b/g) || []).length, 1);
+    for (const image of publicHome.match(/<img\b[^>]*>/g) || [])
+      assert.match(image, /\balt="[^"]+"/);
+    assert.ok(Buffer.byteLength(homeHtml) < 125 * 1024);
     assert.doesNotMatch(publicHome, /class="category-links"/);
     assert.match(publicHome, /class="provider-all" href="\/hy\/slots#catalog"/);
     assert.doesNotMatch(publicHome, /class="search home-game-search"|class="catalog-tabs"/);

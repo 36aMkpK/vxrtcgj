@@ -11,7 +11,7 @@ import {
   passwordMatches,
 } from "./store.mjs";
 import { validateContent, parseImage, leadSchema } from "./validation.mjs";
-import { publicContent, telegramContact } from "../src/content.mjs";
+import { pageContent, publicContent, telegramContact } from "../src/content.mjs";
 import { headFor, metaFor, jsonSafe, sitemap, escapeHtml } from "./seo.mjs";
 import { requestLanguage } from "./language.mjs";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -389,6 +389,7 @@ app.get("/{*path}", async (req, res, next) => {
       );
     }
     const c = publicContent(getContent().content),
+      page = pageContent(c, req.path),
       isAdmin = req.path.replace(/\/$/, "") === ADMIN_PATH,
       m = metaFor(c, req.path);
     const nonce = randomBytes(18).toString("base64");
@@ -434,12 +435,12 @@ app.get("/{*path}", async (req, res, next) => {
               ? '<title>YvnBet CMS</title><meta name="robots" content="noindex,nofollow">'
               : headFor(c, req.path, nonce),
           )
-          .replace("<!--app-->", isAdmin ? "" : renderer(c, req.path))
+          .replace("<!--app-->", isAdmin ? "" : renderer(page, req.path))
           .replace(
             "<!--data-->",
             isAdmin
               ? ""
-              : `<script id="site-data" type="application/json" nonce="${nonce}">${jsonSafe(c)}</script>`,
+              : `<script id="site-data" type="application/json" nonce="${nonce}">${jsonSafe(page)}</script>`,
           ),
       );
   } catch (e) {
