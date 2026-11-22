@@ -44,7 +44,12 @@ export default function Site({ content, path }) {
     { lang, section, item, valid } = route,
     t = c.interface[lang],
     L = (v) => v?.[lang] || "",
-    href = (s) => `/${lang}${s === "home" ? "" : "/" + s}`;
+    href = (s) => `/${lang}${s === "home" ? "" : "/" + s}`,
+    loadingLabel = {
+      ru: "Игра загружается…",
+      hy: "Խաղը բեռնվում է…",
+      en: "Loading game…",
+    }[lang];
   useLayoutEffect(() => {
     const returning = performance.getEntriesByType("navigation")[0]?.type === "back_forward";
     if (location.hash === "#catalog" && !returning)
@@ -274,12 +279,10 @@ export default function Site({ content, path }) {
           <main id="main" className="platform-main">
             {frame.url ? (
               <>
-                <iframe
+                <PlatformFrame
                   title={frame.title}
-                  src={ageBlocked ? undefined : frame.url}
-                  referrerPolicy="strict-origin-when-cross-origin"
-                  sandbox="allow-forms allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation allow-modals allow-downloads"
-                  allow="fullscreen; clipboard-read; clipboard-write; payment"
+                  url={ageBlocked ? undefined : frame.url}
+                  loadingLabel={loadingLabel}
                 />
                 <div className="frame-fallback">
                   <span>{t.frameHelp}</span>
@@ -650,10 +653,12 @@ export default function Site({ content, path }) {
       {!ageBlocked && modal?.type === "game" && (
         <Modal title={modal.title} closeLabel={t.close} onClose={() => setModal(null)} wide>
           {modal.url ? <>
-            <iframe className="game-dialog-frame" title={modal.title} src={modal.url}
-              referrerPolicy="strict-origin-when-cross-origin"
-              sandbox="allow-forms allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation allow-modals allow-downloads"
-              allow="fullscreen; clipboard-read; clipboard-write; payment" />
+            <PlatformFrame
+              className="game-dialog-frame"
+              title={modal.title}
+              url={modal.url}
+              loadingLabel={loadingLabel}
+            />
             <a className="text-link" href={modal.url} target="_blank" rel="noopener noreferrer">{t.external}<ArrowUpRight size={17} /></a>
           </> : <p className="notice">{t.unavailable}</p>}
         </Modal>
@@ -662,6 +667,35 @@ export default function Site({ content, path }) {
         <Registration c={c} lang={lang} t={t} onClose={() => setModal(null)} />
       )}
     </>
+  );
+}
+function PlatformFrame({ className = "", title, url, loadingLabel }) {
+  const [loaded, setLoaded] = useState(false),
+    [minimumElapsed, setMinimumElapsed] = useState(false);
+  useEffect(() => {
+    setLoaded(false);
+    setMinimumElapsed(false);
+    if (!url) return undefined;
+    const timer = setTimeout(() => setMinimumElapsed(true), 650);
+    return () => clearTimeout(timer);
+  }, [url]);
+  const ready = loaded && minimumElapsed;
+  return (
+    <div className={`embedded-frame${ready ? " is-ready" : ""}`}>
+      <iframe
+        className={className || undefined}
+        title={title}
+        src={url}
+        onLoad={() => setLoaded(true)}
+        referrerPolicy="strict-origin-when-cross-origin"
+        sandbox="allow-forms allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation allow-modals allow-downloads"
+        allow="fullscreen; clipboard-read; clipboard-write; payment"
+      />
+      <div className="platform-loader" role="status" aria-live="polite">
+        <span className="platform-loader-spinner" aria-hidden="true" />
+        <span>{loadingLabel}</span>
+      </div>
+    </div>
   );
 }
 function Slider({ slides, L, t, seconds, localizedUrl, onOpen, hideCopy = false, headingTag: Heading = "h1" }) {

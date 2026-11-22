@@ -181,12 +181,15 @@ test("production HTTP: auth, RBAC, CSRF, concurrent editing, encrypted leads, SS
     assert.ok(html.includes("<title>Уникальный заголовок игры</title>"));
     assert.match(html, /class="platform-main"/);
     assert.match(html, /<iframe title="Проверка сохранения"/);
+    assert.match(html, /class="platform-loader"[^>]*role="status"/);
+    assert.match(html, /Игра загружается…/);
     assert.doesNotMatch(
       html,
       /<footer|class="bottom-nav"|class="detail-art"|class="telegram-float"/,
     );
     const loginHtml = await (await call("/hy/login")).text();
     assert.match(loginHtml, /class="platform-main"/);
+    assert.match(loginHtml, /Խաղը բեռնվում է…/);
     assert.doesNotMatch(loginHtml, /<footer|class="bottom-nav"/);
     const homeHtml = await (await call("/hy")).text();
     assert.match(homeHtml, /class="bottom-nav"/);
