@@ -669,6 +669,7 @@ export default function Site({ content, path }) {
     </>
   );
 }
+const MINIMUM_FRAME_LOADER_MS = 1800;
 function PlatformFrame({ className = "", title, url, loadingLabel }) {
   const [loaded, setLoaded] = useState(false),
     [minimumElapsed, setMinimumElapsed] = useState(false);
@@ -676,7 +677,7 @@ function PlatformFrame({ className = "", title, url, loadingLabel }) {
     setLoaded(false);
     setMinimumElapsed(false);
     if (!url) return undefined;
-    const timer = setTimeout(() => setMinimumElapsed(true), 650);
+    const timer = setTimeout(() => setMinimumElapsed(true), MINIMUM_FRAME_LOADER_MS);
     return () => clearTimeout(timer);
   }, [url]);
   const ready = loaded && minimumElapsed;
