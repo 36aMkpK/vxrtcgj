@@ -1017,8 +1017,9 @@ footer {
   width: 100%;
   overflow: hidden;
   background:
-    radial-gradient(circle at 50% 42%, rgb(24 61 70 / 38%), transparent 34%),
-    linear-gradient(145deg, #0a1722, #07111b 58%, #050c13);
+    radial-gradient(circle at 50% 42%, rgb(178 46 222 / 24%), transparent 34%),
+    radial-gradient(circle at 50% 78%, rgb(91 34 139 / 18%), transparent 42%),
+    linear-gradient(145deg, #1a0b25, #100718 58%, #08050d);
 }
 .external-redirect-page {
   position: fixed;
@@ -1027,8 +1028,9 @@ footer {
   min-height: 100dvh;
   overflow: hidden;
   background:
-    radial-gradient(circle at 50% 42%, rgb(24 61 70 / 38%), transparent 34%),
-    linear-gradient(145deg, #0a1722, #07111b 58%, #050c13);
+    radial-gradient(circle at 50% 42%, rgb(178 46 222 / 24%), transparent 34%),
+    radial-gradient(circle at 50% 78%, rgb(91 34 139 / 18%), transparent 42%),
+    linear-gradient(145deg, #1a0b25, #100718 58%, #08050d);
 }
 .external-redirect-fallback {
   position: absolute;
@@ -1054,9 +1056,10 @@ footer {
   justify-content: center;
   gap: 17px;
   background:
-    radial-gradient(circle at center, rgb(20 52 61 / 32%), transparent 30%),
-    linear-gradient(145deg, #0a1722, #07111b 58%, #050c13);
-  color: #d8e2e8;
+    radial-gradient(circle at center, rgb(190 49 231 / 22%), transparent 31%),
+    radial-gradient(circle at 50% 78%, rgb(98 38 151 / 17%), transparent 42%),
+    linear-gradient(145deg, #1a0b25, #100718 58%, #08050d);
+  color: #eee3f4;
   font-size: 14px;
   font-weight: 600;
   letter-spacing: .02em;
@@ -1072,11 +1075,11 @@ footer {
 .platform-loader-spinner {
   width: 38px;
   height: 38px;
-  border: 3px solid rgb(83 112 130 / 42%);
-  border-top-color: #2ee5a3;
-  border-right-color: #22b8a8;
+  border: 3px solid rgb(151 92 173 / 38%);
+  border-top-color: #ef45ff;
+  border-right-color: #925dff;
   border-radius: 50%;
-  box-shadow: 0 0 22px rgb(46 229 163 / 16%);
+  box-shadow: 0 0 24px rgb(210 57 255 / 24%);
   animation: platform-loader-spin 850ms linear infinite;
 }
 @keyframes platform-loader-spin {
