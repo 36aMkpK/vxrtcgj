@@ -152,6 +152,7 @@ test("production HTTP: auth, RBAC, CSRF, concurrent editing, encrypted leads, SS
     state.content.games[0].title.ru = "Проверка сохранения";
     state.content.games[0].url = "https://provider.example/game/42";
     state.content.games[0].seo.title.ru = "Уникальный заголовок игры";
+    const externalGameSlug = state.content.games[1].slug;
     state.content.games[1].mode = "external";
     state.content.games[1].url = "https://provider.example/game/external";
     state.content.providers.push({
@@ -236,7 +237,7 @@ test("production HTTP: auth, RBAC, CSRF, concurrent editing, encrypted leads, SS
     const providerGrid = isolatedProvider.match(/<div class="catalog-games-grid"[\s\S]*?<\/section>/)[0];
     assert.match(providerGrid, /Provider Test Game/);
     assert.doesNotMatch(providerGrid, /golden-eclipse|Crystal Path|midnight-star/);
-    assert.match(providerGrid, /https:\/\/provider\.example\/game\/82739/);
+    assert.match(providerGrid, /href="\/hy\/games\/82739" target="_blank"/);
 
     assert.equal((slotsHtml.match(/<h1 /g) || []).length, 1);
     assert.match(homeHtml, /<link rel="icon" href="\/images\/wordmark.webp">/);
@@ -267,7 +268,15 @@ test("production HTTP: auth, RBAC, CSRF, concurrent editing, encrypted leads, SS
     assert.match(publicHome, /class="provider-rail"/);
     assert.match(publicHome, /class="section provider-games"/);
     assert.doesNotMatch(publicHome, /class="catalog-pagination"|class="catalog-games-grid"/);
-    assert.match(homeHtml, /href="https:\/\/provider\.example\/game\/external" target="_blank"/);
+    assert.ok(
+      homeHtml.includes(`href="/hy/games/${externalGameSlug}" target="_blank"`),
+    );
+    const externalGamePage = await (
+      await call(`/hy/games/${externalGameSlug}`)
+    ).text();
+    assert.match(externalGamePage, /class="external-redirect-page"/);
+    assert.match(externalGamePage, /Խաղը բեռնվում է…/);
+    assert.match(externalGamePage, /href="https:\/\/provider\.example\/game\/external"/);
     assert.match(homeHtml, /Provider Test Game/);
     assert.match(homeHtml, /class="language-flag"/);
     assert.doesNotMatch(homeHtml, /class="quick-strip"|class="side-nav"/);
@@ -299,10 +308,13 @@ test("production HTTP: auth, RBAC, CSRF, concurrent editing, encrypted leads, SS
     const externalHeader = externalLoginHome.match(/<header[\s\S]*?<\/header>/)[0];
     assert.match(
       externalHeader,
-      /href="https:\/\/provider\.example\/login" target="_blank"/,
+      /href="\/hy\/login" target="_blank"/,
     );
     const externalLoginPage = await (await call("/hy/login")).text();
     assert.doesNotMatch(externalLoginPage, /class="platform-main"|<iframe/);
+    assert.match(externalLoginPage, /class="external-redirect-page"/);
+    assert.match(externalLoginPage, /Խաղը բեռնվում է…/);
+    assert.match(externalLoginPage, /href="https:\/\/provider\.example\/login"/);
     const noAgeGateGame = await (
       await call("/ru/games/golden-eclipse")
     ).text();

@@ -1020,6 +1020,23 @@ footer {
     radial-gradient(circle at 50% 42%, rgb(24 61 70 / 38%), transparent 34%),
     linear-gradient(145deg, #0a1722, #07111b 58%, #050c13);
 }
+.external-redirect-page {
+  position: fixed;
+  inset: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 42%, rgb(24 61 70 / 38%), transparent 34%),
+    linear-gradient(145deg, #0a1722, #07111b 58%, #050c13);
+}
+.external-redirect-fallback {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: 12%;
+  transform: translateX(-50%);
+}
 .embedded-frame iframe {
   opacity: 0;
   transition: opacity 420ms ease;

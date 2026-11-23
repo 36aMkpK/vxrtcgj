@@ -57,7 +57,7 @@ export default function Site({ content, path }) {
   }, [path]);
   const loginExternal =
       c.settings.loginMode === "external" && Boolean(c.settings.loginUrl),
-    loginHref = loginExternal ? c.settings.loginUrl : href("login"),
+    loginHref = href("login"),
     loginLinkProps = loginExternal
       ? { target: "_blank", rel: "noopener noreferrer" }
       : {};
@@ -66,6 +66,12 @@ export default function Site({ content, path }) {
     [denied, setDenied] = useState(false);
   const ageBlocked = c.settings.ageGate !== false && age;
   const gamePage = valid && section === "games" && item;
+  const externalRedirectUrl =
+    gamePage && item.mode === "external"
+      ? item.url || c.providers.find((p) => p.id === item.provider)?.url || ""
+      : valid && section === "login" && loginExternal
+        ? c.settings.loginUrl
+        : "";
   const platformPage =
     (gamePage && item.mode === "iframe") ||
     (valid && section === "login" && c.settings.loginMode === "iframe");
@@ -117,6 +123,15 @@ export default function Site({ content, path }) {
       </a>
     </main>
   );
+  if (externalRedirectUrl)
+    return (
+      <ExternalRedirect
+        url={externalRedirectUrl}
+        title={gamePage ? L(item.title) : t.login}
+        loadingLabel={loadingLabel}
+        externalLabel={t.external}
+      />
+    );
   const nav = (where) => (
     <nav
       className={where}
@@ -148,9 +163,10 @@ export default function Site({ content, path }) {
     const provider = c.providers.find((p) => p.id === g.provider);
     const externalUrl = g.url || provider?.url;
     const opensExternal = g.mode === "external" && externalUrl;
+    const gameUrl = href("games/" + g.slug);
     return (
     <a className={options.className || "game-card"} key={g.id}
-      href={opensExternal ? externalUrl : href("games/" + g.slug)}
+      href={gameUrl}
       target={opensExternal ? "_blank" : undefined}
       rel={opensExternal ? "noopener noreferrer" : undefined}
       onClick={(event) => gameClick(event, g)}>
@@ -670,6 +686,26 @@ export default function Site({ content, path }) {
   );
 }
 const MINIMUM_FRAME_LOADER_MS = 1800;
+function ExternalRedirect({ url, title, loadingLabel, externalLabel }) {
+  useEffect(() => {
+    const timer = setTimeout(() => window.location.replace(url), MINIMUM_FRAME_LOADER_MS);
+    return () => clearTimeout(timer);
+  }, [url]);
+  return (
+    <main className="external-redirect-page">
+      <h1 className="visually-hidden">{title}</h1>
+      <div className="platform-loader" role="status" aria-live="polite">
+        <span className="platform-loader-spinner" aria-hidden="true" />
+        <span>{loadingLabel}</span>
+      </div>
+      <noscript>
+        <a className="button external-redirect-fallback" href={url}>
+          {externalLabel}
+        </a>
+      </noscript>
+    </main>
+  );
+}
 function PlatformFrame({ className = "", title, url, loadingLabel }) {
   const [loaded, setLoaded] = useState(false),
     [minimumElapsed, setMinimumElapsed] = useState(false);
@@ -1129,6 +1165,7 @@ function Random({ c, t, L, href, onGameClick }) {
   const resultExternalUrl = result?.url || resultProvider?.url || "";
   const resultOpensExternal =
     result?.mode === "external" && Boolean(resultExternalUrl);
+  const resultLaunchUrl = result ? href("games/" + result.slug) : "";
   return (
     <section className="random-section random-reel-section">
       <div className="lion-heading">
@@ -1216,7 +1253,7 @@ function Random({ c, t, L, href, onGameClick }) {
             {resultOpensExternal ? (
               <a
                 className="random-game-button ready"
-                href={resultExternalUrl}
+                href={resultLaunchUrl}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -1249,7 +1286,7 @@ function Random({ c, t, L, href, onGameClick }) {
               resultOpensExternal ? (
                 <a
                   className="winner-summary"
-                  href={resultExternalUrl}
+                  href={resultLaunchUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
