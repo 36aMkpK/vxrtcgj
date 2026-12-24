@@ -69,6 +69,7 @@ if (!isTokenAuthorized()) {
   startAmbientDust(document.getElementById('fx'), GAME_CONFIG.particleColors, reduce);
   const confetti = createConfetti(document.getElementById('confetti'), GAME_CONFIG.confettiColors, reduce);
   const modal = createWinModal(document.getElementById('win'), document.querySelector('.sticky'), confetti);
+  const flashEl = document.getElementById('olFlash');
 
   if (store.get(WON_KEY)) {
     document.body.classList.add('won', 'won-before');
@@ -93,6 +94,11 @@ if (!isTokenAuthorized()) {
     onWin: ({ x, y }) => {
       store.set(WON_KEY, '1');
       document.body.classList.add('won');
+      if (flashEl && !reduce) {
+        flashEl.classList.remove('hit');
+        void flashEl.offsetWidth;
+        flashEl.classList.add('hit');
+      }
       confetti.burst(x, y, 90, 10);
       if (!params.has('nomodal')) {
         setTimeout(() => modal.open(), ms(GAME_CONFIG.modalDelayMs));
