@@ -1380,26 +1380,18 @@ function Registration({ c, lang, t, onClose }) {
     setState("pending");
     const f = new FormData(e.currentTarget);
     try {
-      const response = await fetch("/api/registrations", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: f.get("name"),
-          phone: internationalPhone,
-          city: f.get("city"),
-          adult: f.get("adult") === "on",
-          telegram: f.get("telegram"),
-          website: f.get("website"),
-          consent: f.get("consent") === "on",
-          termsAccepted: f.get("termsAccepted") === "on",
-          language: lang,
-        }),
-      });
-      const data = await response.json();
-      if (!response.ok) throw new Error(t.error);
-      setUrl(data.telegramUrl);
+      const message = [
+        "YVNBet Registration",
+        `Name: ${String(f.get("name") || "").trim()}`,
+        `Phone: ${internationalPhone}`,
+        `City: ${String(f.get("city") || "").trim()}`,
+        `Telegram: ${String(f.get("telegram") || "").trim()}`,
+        `Language: ${lang}`,
+      ].join("\n");
+      const telegramUrl = telegramContact(c.settings, "registration", message);
+      setUrl(telegramUrl);
       setState("saved");
-      window.location.assign(data.telegramUrl);
+      window.location.assign(telegramUrl);
     } catch {
       setError(t.error);
       setState("");
