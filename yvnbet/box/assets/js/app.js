@@ -18,7 +18,7 @@ document.querySelectorAll('.lang button').forEach((btn) => {
   btn.addEventListener('click', () => i18n.apply(btn.getAttribute('data-lang')));
 });
 
-// Centralized Telegram CTA redirect
+// Centralized CTA redirect
 const dest = resolveDestination();
 document.querySelectorAll('[data-cta]').forEach((a) => {
   a.setAttribute('href', dest);
