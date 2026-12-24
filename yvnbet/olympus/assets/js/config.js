@@ -18,9 +18,9 @@ export const GAME_CONFIG = {
   slug: 'gates-of-olympus-6x5',
   cols: 6,
   rows: 5,
-  regularSymbols: ['s00', 's01', 's02', 's03', 's04', 's05', 's07'],
+  regularSymbols: ['s00', 's01', 's02', 's03', 's04', 's05', 's07', 's08', 's09'],
   scatterSymbol: 's06',
-  // Dramatic scattered 4x Zeus placement matching demo video feel: [col, row]
+  // Dramatic scattered 4x Zeus placement matching demo video: [col, row]
   scatterPositions: [
     [1, 1],
     [2, 2],
