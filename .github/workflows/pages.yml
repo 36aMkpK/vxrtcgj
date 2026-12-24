@@ -1,4 +1,4 @@
-name: Deploy static site to GitHub Pages
+﻿name: Deploy static site to GitHub Pages
 
 on:
   push:
@@ -26,7 +26,7 @@ jobs:
           cp yvnbet/index.html yvnbet/dist/404.html
           cp -r yvnbet/public/assets yvnbet/dist/assets
           [ -d yvnbet/olympus ] && cp -r yvnbet/olympus yvnbet/dist/olympus || true
-if [ -d yvnbet/box ]; then cp -r yvnbet/box yvnbet/dist/box; fi
+          [ -d yvnbet/box ] && cp -r yvnbet/box yvnbet/dist/box || true
           [ -f yvnbet/public/favicon.svg ] && cp yvnbet/public/favicon.svg yvnbet/dist/favicon.svg || true
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
