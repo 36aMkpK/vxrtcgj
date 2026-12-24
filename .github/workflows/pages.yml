@@ -19,14 +19,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: yvnbet/package-lock.json
-      - run: npm --prefix yvnbet ci
-      - run: npx --prefix yvnbet vite build yvnbet
-      - run: cp yvnbet/dist/index.html yvnbet/dist/404.html
+      - run: |
+          rm -rf yvnbet/dist
+          mkdir -p yvnbet/dist
+          cp yvnbet/index.html yvnbet/dist/index.html
+          cp yvnbet/index.html yvnbet/dist/404.html
+          cp -r yvnbet/public/assets yvnbet/dist/assets
+          [ -f yvnbet/public/favicon.svg ] && cp yvnbet/public/favicon.svg yvnbet/dist/favicon.svg || true
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
