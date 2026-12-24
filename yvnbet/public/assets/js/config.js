@@ -1,30 +1,21 @@
-// Centralized runtime config (keeps destination out of HTML markup)
-const _parts = [
-  "aHR0cHM6Ly90Lm1lLw==",
-  "eXZuYmV0Ym90",
-  "P3N0YXJ0PXl2bmJldA==",
+const DEST_PARTS = [
+  'aHR0cHM6Ly90Lm1lLw==',
+  'eXZuYmV0Ym90',
+  'P3N0YXJ0PXl2bmJldA=='
 ];
 
 export function resolveDestination() {
-  try {
-    return _parts.map((chunk) => atob(chunk)).join("");
-  } catch {
-    return "#";
-  }
+  return DEST_PARTS.map((chunk) => atob(chunk)).join('');
 }
 
 export const GAME_CONFIG = {
-  maxSpins: 1,
-  modalDelayMs: 700,
-  spinDurationsMs: [1650, 2150, 2650],
-  initialGrid: [
-    ["orange", "watermelon", "lemon"],
-    ["star", "watermelon", "cherry"],
-    ["plum", "star", "orange"],
-  ],
-  finalGrid: [
-    ["cherry", "star", "watermelon"],
-    ["seven", "seven", "seven"],
-    ["plum", "cherry", "grapes"],
-  ],
+  slug: '20-super-hot',
+  symbols: ['s06', 's00', 's01', 's02', 's03', 's04', 's05', 's07'],
+  target: 's06',
+  startMid: ['s07', 's04', 's00'],
+  stripLength: 28,
+  modalDelayMs: 1300,
+  particles: 'dust',
+  particleColors: ['#ffe9a8', '#fff6d8', '#ffd75a', '#ff9a6a'],
+  confettiColors: ['#ffd75a', '#fff3c4', '#ff3b3b', '#ff9a1a', '#ffffff', '#c80a2a']
 };

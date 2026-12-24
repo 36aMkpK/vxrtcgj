@@ -1,144 +1,86 @@
 <!doctype html>
 <html lang="hy">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#1B0628" />
-    <title>20 Super Hot — +40% Բոնուս</title>
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Noto+Sans+Armenian:wght@500;600;700;800;900&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="./assets/css/tokens.css" />
-    <link rel="stylesheet" href="./assets/css/base.css" />
-    <link rel="stylesheet" href="./assets/css/layout.css" />
-    <link rel="stylesheet" href="./assets/css/slot.css" />
-    <link rel="stylesheet" href="./assets/css/modal.css" />
-    <link rel="stylesheet" href="./assets/css/responsive.css" />
-  </head>
-  <body>
-    <div class="bg-stage" aria-hidden="true">
-      <div class="bg-glow bg-glow-left"></div>
-      <div class="bg-glow bg-glow-right"></div>
-      <div class="bg-glow bg-glow-center"></div>
-      <div class="floating-fruits" id="floatingFruits"></div>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a0420">
+<title>20 Super Hot · Հավաքիր 3 յոթ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Noto+Sans+Armenian:wght@500;600;700;800;900&family=Noto+Serif+Armenian:wght@700;800;900&family=Playfair+Display:wght@800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/css/base.css">
+<link rel="stylesheet" href="./assets/css/machine.css">
+<link rel="stylesheet" href="./assets/css/modal.css">
+<link rel="stylesheet" href="./assets/css/theme.css">
+</head>
+<body class="lp lp-20-super-hot">
+<div class="scene" aria-hidden="true">
+  <div class="sc-bg"></div>
+  <div class="sc-rays"></div>
+  <div class="sc-vignette"></div>
+</div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<header class="top">
+  <div class="top-right">
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="hy">ՀԱՅ</button>
+      <button type="button" data-lang="ru">РУС</button>
     </div>
+  </div>
+</header>
 
-    <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+<main class="stage">
+  <div class="copy">
+    <img class="game-logo sc-topper" src="./assets/img/topper.webp" alt="20 Super Hot" width="960" height="540">
+    <h1 class="h1"><span data-i18n="h1a"></span><span data-i18n="h1b"></span></h1>
+  </div>
 
-    <div class="page-shell">
-      <header class="top-bar">
-        <div class="lang-switch" role="group" aria-label="Language">
-          <button type="button" class="lang-btn is-active" data-lang="hy">ՀԱՅ</button>
-          <button type="button" class="lang-btn" data-lang="ru">РУС</button>
+  <div class="game">
+    <div class="machine" id="machine">
+      <div class="cab">
+        <div class="marquee"><span class="bulbs t"></span><b data-i18n="marquee"></b><span class="bulbs b"></span></div>
+        <div class="reels" id="reels">
+          <div class="reel"><div class="strip"></div></div>
+          <div class="reel"><div class="strip"></div></div>
+          <div class="reel"><div class="strip"></div></div>
+          <div class="payline"></div>
+          <div class="wintag" aria-hidden="true"><i class="sym"></i><b>×3</b></div>
         </div>
-      </header>
-
-      <main class="hero">
-        <section class="slot-column" aria-label="Slot machine">
-          <div class="slot-perspective">
-            <div class="slot-cabinet" id="slotCabinet">
-              <div class="slot-bulb-strip slot-bulb-top" aria-hidden="true"></div>
-              <div class="slot-header-banner">
-                <span id="slotBannerText">ՍՈՒՊԵՐ ԹԵԺ ՍՊԻՆ</span>
-              </div>
-
-              <div class="slot-screen">
-                <div class="win-line" id="winLine" aria-hidden="true"></div>
-                <div class="win-badge" id="winBadge" aria-hidden="true">
-                  <span class="win-badge-num">7</span>
-                  <span class="win-badge-x">×3</span>
-                </div>
-
-                <div class="reels-grid" id="reelsGrid">
-                  <div class="reel-viewport"><div class="reel-strip" data-reel="0"></div></div>
-                  <div class="reel-viewport"><div class="reel-strip" data-reel="1"></div></div>
-                  <div class="reel-viewport"><div class="reel-strip" data-reel="2"></div></div>
-                </div>
-              </div>
-
-              <div class="slot-bulb-strip slot-bulb-bottom" aria-hidden="true"></div>
-            </div>
-          </div>
-        </section>
-
-        <section class="promo-column">
-          <div class="brand-lockup">
-            <div class="brand-art" id="brandArt" aria-hidden="true"></div>
-            <div class="brand-title">20 SUPER HOT</div>
-          </div>
-
-          <h1 class="hero-title" id="heroTitle">
-            <span>ՀԱՎԱՔԻ՛Ր 3 ՅՈԹ</span>
-            <span class="hero-title-sub">ՈՒ ՍՏԱՑԻ՛Ր ԲՈՆՈՒՍԸ</span>
-          </h1>
-
-          <div class="action-box">
-            <button type="button" class="spin-btn" id="spinBtn">
-              <span class="spin-btn-sheen" aria-hidden="true"></span>
-              <span class="spin-icon" aria-hidden="true">↻</span>
-              <span id="spinBtnText">ՊՏՏԵԼ</span>
-            </button>
-            <p class="spins-left" id="spinsLeftText">
-              Քեզ հասանելի է <strong>1</strong> անվճար պտույտ
-            </p>
-          </div>
-        </section>
-      </main>
-
-      <footer class="legal-bar">
-        <p id="disclaimerText">
-          Նախազգուշացում. խաղին մասնակցելով՝ կարող եք կրել նյութական վնասներ։ Ոչ սթափ կամ
-          հոգեճնշող վիճակում խաղալն անթույլատրելի է։ Քսանմեկ տարին չլրացած ֆիզիկական անձանց
-          ինտերնետ շահումով խաղերին մասնակցելն արգելվում է։
-        </p>
-      </footer>
-    </div>
-
-    <div class="sticky-cta" id="stickyCta">
-      <button type="button" class="gold-cta-btn sticky-cta-btn" data-bonus-action>
-        <span class="spin-btn-sheen" aria-hidden="true"></span>
-        <span data-i18n="claimCta">ՍՏԱՆԱԼ ԲՈՆՈՒՍԸ</span>
-      </button>
-    </div>
-
-    <div class="bonus-modal-backdrop" id="bonusModal" hidden>
-      <div class="sunburst" aria-hidden="true"></div>
-      <div class="bonus-modal" role="dialog" aria-modal="true" aria-labelledby="modalHeadline">
-        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close">×</button>
-
-        <div class="modal-badge-icon" id="modalBadgeIcon" aria-hidden="true"></div>
-
-        <h2 class="modal-headline" id="modalHeadline">ՇՆՈՐՀԱՎՈՐՈՒՄ ԵՆՔ</h2>
-        <p class="modal-sub" id="modalSub">ՔՈ ԲՈՆՈՒՍԸ</p>
-
-        <div class="modal-reward">
-          <span class="modal-reward-num" id="modalRewardNum">+40%</span>
-          <span class="modal-reward-label" id="modalRewardLabel">ԲՈՆՈՒՍ</span>
-        </div>
-
-        <div class="modal-pill" id="modalExtraText">
-          +40% բոնուս առաջին դեպոզիտի համար
-        </div>
-
-        <button type="button" class="gold-cta-btn modal-cta-btn" data-bonus-action>
-          <span class="spin-btn-sheen" aria-hidden="true"></span>
-          <span data-i18n="claimCta">ՍՏԱՆԱԼ ԲՈՆՈՒՍԸ</span>
-        </button>
-
-        <div class="modal-steps">
-          <div class="modal-step"><span>1</span><em id="step1Text">Գրանցում</em></div>
-          <div class="modal-step"><span>2</span><em id="step2Text">Բոնուս</em></div>
-          <div class="modal-step"><span>3</span><em id="step3Text">Խաղ</em></div>
-        </div>
-
-        <p class="modal-terms" id="modalTerms">Բոնուսների պայմանները՝ կայքում։</p>
       </div>
     </div>
+  </div>
 
-    <script type="module" src="./assets/js/app.js"></script>
-  </body>
+  <div class="act">
+    <button class="btn" id="spinBtn" type="button" data-play>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg>
+      <span data-i18n="spin"></span>
+    </button>
+    <div class="hint" data-i18n="hint"></div>
+  </div>
+</main>
+
+<footer class="legal"><p data-i18n="legal"></p></footer>
+
+<div class="lp-win" id="win" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="winTitle">
+  <div class="win-card">
+    <div class="win-rays"></div>
+    <button class="win-close" type="button" data-close data-i18n-aria="close">&times;</button>
+    <img class="win-icon sc-win-icon" src="./assets/img/s06.webp" alt="" aria-hidden="true">
+    <div class="win-title" id="winTitle" data-i18n="win_title"></div>
+    <div class="win-sub" data-i18n="win_sub"></div>
+    <div class="win-prize"><b data-i18n="prize_num"></b><span data-i18n="prize_unit"></span></div>
+    <div class="win-plus" data-i18n="prize_plus"></div>
+    <a class="btn" data-cta rel="noopener noreferrer" data-i18n="claim"></a>
+    <div class="win-steps" data-i18n="steps"></div>
+    <p class="win-terms" data-i18n="terms"></p>
+  </div>
+</div>
+
+<div class="sticky"><a class="btn" data-cta rel="noopener noreferrer" data-i18n="claim"></a></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script type="module" src="./assets/js/app.js"></script>
+</body>
 </html>

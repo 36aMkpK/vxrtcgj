@@ -1,98 +1,77 @@
-import { GAME_CONFIG } from "./config.js";
-import { SYMBOL_KEYS, getSymbolMarkup } from "./symbols.js";
-import { playTick } from "./fx.js";
-
-function randomKey(exclude = null) {
-  let pick = SYMBOL_KEYS[Math.floor(Math.random() * SYMBOL_KEYS.length)];
-  if (exclude && pick === exclude) {
-    pick = SYMBOL_KEYS[(SYMBOL_KEYS.indexOf(pick) + 1) % SYMBOL_KEYS.length];
+function afterTransition(el, dur, fn) {
+  let fired = false;
+  function go() {
+    if (fired) return;
+    fired = true;
+    el.removeEventListener('transitionend', onEnd);
+    fn();
   }
-  return pick;
+  function onEnd(e) {
+    if (e.target === el) go();
+  }
+  el.addEventListener('transitionend', onEnd);
+  setTimeout(go, dur + 400);
 }
 
-function buildCell(key, isWinner = false) {
-  const cell = document.createElement("div");
-  cell.className = isWinner ? "reel-cell is-winner" : "reel-cell";
-  cell.innerHTML = getSymbolMarkup(key);
-  return cell;
-}
+export function initReels({ machine, btn, config, reduce, ms, onWin }) {
+  const SYMS = config.symbols;
+  const TARGET = config.target;
+  const FILL = SYMS.filter((s) => s !== TARGET);
+  const START_MID = config.startMid;
+  const N = config.stripLength;
+  const reels = Array.from(machine.querySelectorAll('.reel'));
+  let busy = false;
 
-export function createReelEngine(gridEl) {
-  const strips = [...gridEl.querySelectorAll(".reel-strip")];
-  const viewports = strips.map((strip) => strip.closest(".reel-viewport"));
+  const pick = (arr) => arr[(Math.random() * arr.length) | 0];
+  const cell = (sym) => `<div class="cell" data-s="${sym}"><i class="sym ${sym}"></i></div>`;
+  const pct = (i) => `translateY(${(-(i / N) * 100).toFixed(4)}%)`;
 
-  function cellHeight() {
-    const first = strips[0]?.querySelector(".reel-cell");
-    return first ? first.getBoundingClientRect().height : 112;
-  }
+  reels.forEach((reel, i) => {
+    const list = [];
+    for (let k = 0; k < N; k++) list.push(pick(k % 5 === 0 ? SYMS : FILL));
+    list[0] = pick(FILL);
+    list[1] = pick(FILL);
+    list[2] = TARGET;
+    list[3] = pick(FILL);
+    list[N - 3] = pick(FILL);
+    list[N - 2] = START_MID[i];
+    list[N - 1] = pick(FILL);
 
-  function renderInitial() {
-    strips.forEach((strip, colIdx) => {
-      strip.style.transition = "none";
-      strip.style.transform = "translateY(0)";
-      strip.innerHTML = "";
-      for (let row = 0; row < 3; row += 1) {
-        const key = GAME_CONFIG.initialGrid[row][colIdx];
-        strip.appendChild(buildCell(key, false));
-      }
+    const strip = reel.querySelector('.strip');
+    strip.style.setProperty('--n', N);
+    strip.innerHTML = list.map(cell).join('');
+    strip.style.transform = pct(N - 3);
+  });
+
+  const tag = machine.querySelector('.wintag .sym');
+  if (tag) tag.className = `sym ${TARGET}`;
+
+  function stopAll() {
+    machine.classList.add('is-win');
+    reels.forEach((reel) => {
+      const midCell = reel.querySelectorAll('.cell')[2];
+      if (midCell) midCell.classList.add('hit');
     });
+    const pl = machine.querySelector('.payline').getBoundingClientRect();
+    onWin({ x: pl.left + pl.width / 2, y: pl.top + pl.height / 2 });
   }
 
   function spin() {
-    const totalPerReel = [14, 18, 22];
-    const h = cellHeight();
-
-    return new Promise((resolve) => {
-      let finished = 0;
-
-      strips.forEach((strip, colIdx) => {
-        const fillerCount = totalPerReel[colIdx];
-        const finalTop = GAME_CONFIG.finalGrid[0][colIdx];
-        const finalMid = GAME_CONFIG.finalGrid[1][colIdx];
-        const finalBot = GAME_CONFIG.finalGrid[2][colIdx];
-
-        const seq = [];
-        for (let row = 0; row < 3; row += 1) {
-          seq.push(GAME_CONFIG.initialGrid[row][colIdx]);
-        }
-        for (let i = 0; i < fillerCount; i += 1) {
-          seq.push(randomKey(i === fillerCount - 1 ? "seven" : null));
-        }
-        seq.push(finalTop, finalMid, finalBot);
-
-        strip.style.transition = "none";
-        strip.style.transform = "translateY(0)";
-        strip.innerHTML = "";
-        seq.forEach((key) => strip.appendChild(buildCell(key, false)));
-
-        const targetOffset = (seq.length - 3) * h;
-        const duration = GAME_CONFIG.spinDurationsMs[colIdx];
-
-        void strip.offsetHeight;
-        viewports[colIdx].classList.add("is-spinning");
-
-        requestAnimationFrame(() => {
-          strip.style.transition = `transform ${duration}ms cubic-bezier(0.14, 0.84, 0.22, 1)`;
-          strip.style.transform = `translateY(-${targetOffset}px)`;
-        });
-
-        window.setTimeout(() => {
-          viewports[colIdx].classList.remove("is-spinning");
-          playTick(240 + colIdx * 95);
-
-          const cells = strip.querySelectorAll(".reel-cell");
-          const winCell = cells[cells.length - 2];
-          if (winCell) winCell.classList.add("is-winner");
-
-          finished += 1;
-          if (finished === strips.length) {
-            resolve();
-          }
-        }, duration + 40);
-      });
+    if (busy) return;
+    busy = true;
+    btn.disabled = true;
+    reels.forEach((reel, i) => {
+      const strip = reel.querySelector('.strip');
+      const dur = ms(reduce ? 300 : 1700 + i * 550);
+      strip.style.transition = `transform ${dur}ms cubic-bezier(.2,.75,.3,1.05)`;
+      void strip.offsetHeight;
+      strip.style.transform = pct(1);
+      reel.classList.add('blur');
+      setTimeout(() => reel.classList.remove('blur'), Math.max(0, dur - 260));
+      if (i === reels.length - 1) afterTransition(strip, dur, stopAll);
     });
   }
 
-  renderInitial();
-  return { spin, renderInitial };
+  btn.addEventListener('click', spin);
+  return { spin };
 }

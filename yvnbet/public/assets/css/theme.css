@@ -1,0 +1,48 @@
+body.lp-20-super-hot{
+  --bg0:#07031a;
+  --card-bg:radial-gradient(120% 80% at 50% 0%,#c8102e 0%,#4a0a5a 50%,#120428 100%);
+  --card-glow:rgba(255,120,80,.45);
+  --rays:rgba(255,226,170,.2);
+}
+
+.sc-bg{inset:-2%;background:#0a0420 url("../img/bg.webp") center 42%/cover no-repeat;animation:scZoom 26s ease-in-out infinite alternate}
+@keyframes scZoom{to{transform:scale(1.06)}}
+
+.sc-rays{left:50%;top:40%;width:240vmax;height:240vmax;margin:-120vmax 0 0 -120vmax;
+  background:repeating-conic-gradient(from 0deg,rgba(255,226,160,.1) 0 5deg,transparent 5deg 15deg);
+  -webkit-mask:radial-gradient(circle,#000 0 6%,transparent 38%);mask:radial-gradient(circle,#000 0 6%,transparent 38%);
+  animation:spin 90s linear infinite}
+
+.sc-vignette{inset:0;background:linear-gradient(180deg,rgba(7,3,26,.5),transparent 24%,transparent 66%,rgba(7,3,26,.72)),
+  radial-gradient(ellipse 95% 80% at 50% 50%,transparent 48%,rgba(7,3,26,.7) 100%)}
+
+@media (min-width:900px){
+  .sc-rays{left:30%;top:50%}
+  .sc-bg{background-size:128% auto;background-position:88% 42%}
+  .sc-vignette{background:linear-gradient(90deg,transparent 32%,rgba(7,3,26,.5) 58%,rgba(7,3,26,.74) 100%),
+    linear-gradient(180deg,rgba(7,3,26,.4),transparent 24%,transparent 70%,rgba(7,3,26,.6))}
+}
+
+.sc-topper{width:min(330px,84vw);height:auto;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(180deg,transparent,#000 14%,#000 92%,transparent);
+  -webkit-mask-composite:source-in;
+  mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(180deg,transparent,#000 14%,#000 92%,transparent);
+  mask-composite:intersect;
+  filter:drop-shadow(0 10px 22px rgba(0,0,0,.55));margin:-6px 0 -10px}
+@media (min-width:900px){.sc-topper{width:min(520px,34vw);margin:0}}
+
+.sc-win-icon{border-radius:20px;box-shadow:0 0 0 3px #ffd75a,0 10px 24px rgba(0,0,0,.5)}
+
+.lp-20-super-hot .cab{background:linear-gradient(180deg,#1a0a40,#07031a)}
+.lp-20-super-hot .marquee{background:linear-gradient(180deg,#5a0a6a,#c8102e 50%,#5a0a6a)}
+.lp-20-super-hot .reel{background:#050826}
+.lp-20-super-hot .wintag{background:linear-gradient(180deg,#5a0a6a,#1a0428)}
+
+.s00{background-image:url("../img/s00.webp")}
+.s01{background-image:url("../img/s01.webp")}
+.s02{background-image:url("../img/s02.webp")}
+.s03{background-image:url("../img/s03.webp")}
+.s04{background-image:url("../img/s04.webp")}
+.s05{background-image:url("../img/s05.webp")}
+.s06{background-image:url("../img/s06.webp")}
+.s07{background-image:url("../img/s07.webp")}

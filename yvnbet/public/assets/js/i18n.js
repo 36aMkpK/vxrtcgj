@@ -1,44 +1,69 @@
 export const TRANSLATIONS = {
   hy: {
-    pageTitle: "20 Super Hot — +40% Բոնուս",
-    slotBanner: "ՍՈՒՊԵՐ ԹԵԺ ՍՊԻՆ",
-    heroLine1: "ՀԱՎԱՔԻ՛Ր 3 ՅՈԹ",
-    heroLine2: "ՈՒ ՍՏԱՑԻ՛Ր ԲՈՆՈՒՍԸ",
-    spinBtn: "ՊՏՏԵԼ",
-    spinningBtn: "ՊՏՏՎՈՒՄ Է...",
-    spinsLeft: (count) => `Քեզ հասանելի է <strong>${count}</strong> անվճար պտույտ`,
-    claimCta: "ՍՏԱՆԱԼ ԲՈՆՈՒՍԸ",
-    modalHeadline: "ՇՆՈՐՀԱՎՈՐՈՒՄ ԵՆՔ",
-    modalSub: "ՔՈ ԲՈՆՈՒՍԸ",
-    modalRewardNum: "+40%",
-    modalRewardLabel: "ԲՈՆՈՒՍ",
-    modalExtra: "+40% բոնուս առաջին դեպոզիտի համար",
-    step1: "Գրանցում",
-    step2: "Բոնուս",
-    step3: "Խաղ",
-    modalTerms: "Բոնուսների պայմանները՝ կայքում։",
-    disclaimer:
-      "Նախազգուշացում. խաղին մասնակցելով՝ կարող եք կրել նյութական վնասներ։ Ոչ սթափ կամ հոգեճնշող վիճակում խաղալն անթույլատրելի է։ Քսանմեկ տարին չլրացած ֆիզիկական անձանց ինտերնետ շահումով խաղերին մասնակցելն արգելվում է։",
+    legal: 'Նախազգուշացում. խաղին մասնակցելով՝ կարող եք կրել նյութական վնասներ։ Ոչ սթափ կամ հոգեճնշող վիճակում խաղալն անթույլատրելի է։ Քսանմեկ տարին չլրացած ֆիզիկական անձանց ինտերնետ շահումով խաղերին մասնակցելն արգելվում է։',
+    win_title: 'Շնորհավորում ենք',
+    win_sub: 'Քո բոնուսը',
+    prize_num: '+40%',
+    prize_unit: 'բոնուս',
+    prize_plus: '+40% բոնուս առաջին դեպոզիտի համար',
+    claim: 'Ստանալ բոնուսը',
+    steps: '<span><b>1</b>Գրանցում</span><span><b>2</b>Բոնուս</span><span><b>3</b>Խաղ</span>',
+    terms: 'Բոնուսների պայմանները՝ կայքում։',
+    close: 'Փակել',
+    title: '20 Super Hot · Հավաքիր 3 յոթ',
+    h1a: 'Հավաքի՛ր 3 յոթ',
+    h1b: 'ու ստացի՛ր բոնուսը',
+    marquee: 'Սուպեր թեժ պտույտ',
+    spin: 'Պտտել',
+    hint: 'Քեզ հասանելի է <b>1</b> անվճար պտույտ'
   },
   ru: {
-    pageTitle: "20 Super Hot — +40% Бонус",
-    slotBanner: "СУПЕР ГОРЯЧИЙ СПИН",
-    heroLine1: "СОБЕРИ 3 СЕМЁРКИ",
-    heroLine2: "И ЗАБЕРИ БОНУС",
-    spinBtn: "КРУТИТЬ",
-    spinningBtn: "ВРАЩАЕТСЯ...",
-    spinsLeft: (count) => `Тебе доступен <strong>${count}</strong> бесплатный спин`,
-    claimCta: "ЗАБРАТЬ БОНУС",
-    modalHeadline: "ПОЗДРАВЛЯЕМ",
-    modalSub: "ТВОЙ БОНУС",
-    modalRewardNum: "+40%",
-    modalRewardLabel: "БОНУС",
-    modalExtra: "+40% бонус на первый депозит",
-    step1: "Регистрация",
-    step2: "Бонус",
-    step3: "Игра",
-    modalTerms: "Условия бонусов — на сайте.",
-    disclaimer:
-      "Предупреждение: участвуя в игре, вы можете понести материальные потери. Играть в нетрезвом или подавленном состоянии недопустимо. Лицам, не достигшим 21 года, участие в азартных интернет-играх запрещено.",
-  },
+    legal: 'Предупреждение: участвуя в игре, вы можете понести материальные потери. Играть в нетрезвом или подавленном состоянии недопустимо. Лицам, не достигшим 21 года, участие в азартных интернет-играх запрещено.',
+    win_title: 'Поздравляем!',
+    win_sub: 'Твой бонус',
+    prize_num: '+40%',
+    prize_unit: 'бонус',
+    prize_plus: '+40% бонус на первый депозит',
+    claim: 'Забрать бонус',
+    steps: '<span><b>1</b>Регистрация</span><span><b>2</b>Бонус</span><span><b>3</b>Игра</span>',
+    terms: 'Условия бонусов — на сайте.',
+    close: 'Закрыть',
+    title: '20 Super Hot · Собери 3 семёрки',
+    h1a: 'Собери 3 семёрки',
+    h1b: 'и забери бонус',
+    marquee: 'Супер горячий спин',
+    spin: 'Крутить',
+    hint: 'Тебе доступен <b>1</b> бесплатный спин'
+  }
 };
+
+export function createI18n(defaultLang = 'hy') {
+  let lang = defaultLang === 'ru' ? 'ru' : 'hy';
+
+  function t(key) {
+    const dict = TRANSLATIONS[lang] || {};
+    if (dict[key] != null) return dict[key];
+    return (TRANSLATIONS.hy || {})[key] ?? '';
+  }
+
+  function apply(nextLang) {
+    lang = nextLang === 'ru' ? 'ru' : 'hy';
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      el.innerHTML = t(el.getAttribute('data-i18n'));
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+      el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria')));
+    });
+    document.querySelectorAll('.lang button').forEach((btn) => {
+      const active = btn.getAttribute('data-lang') === lang;
+      btn.classList.toggle('on', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    const pageTitle = t('title');
+    if (pageTitle) document.title = pageTitle;
+    try { sessionStorage.setItem('lpv3_lang', lang); } catch {}
+  }
+
+  return { t, apply, getLang: () => lang };
+}

@@ -1,127 +1,203 @@
-// Confetti & sparkle burst + gentle Web Audio feedback
-let audioCtx = null;
-
-function ensureAudio() {
-  if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
-    const Ctx = window.AudioContext || window.webkitAudioContext;
-    audioCtx = new Ctx();
-  }
-  if (audioCtx && audioCtx.state === "suspended") {
-    audioCtx.resume().catch(() => {});
-  }
-  return audioCtx;
+function fitCanvas(canvas) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = canvas.clientWidth || 1;
+  const h = canvas.clientHeight || 1;
+  canvas.width = Math.round(w * dpr);
+  canvas.height = Math.round(h * dpr);
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return ctx;
 }
 
-export function playTick(freq = 280) {
-  const ctx = ensureAudio();
-  if (!ctx) return;
-  try {
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = "triangle";
-    osc.frequency.setValueAtTime(freq, ctx.currentTime);
-    gain.gain.setValueAtTime(0.05, ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.055);
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start();
-    osc.stop(ctx.currentTime + 0.06);
-  } catch {
-    // Ignore autoplay errors silently
-  }
-}
-
-export function playWinFanfare() {
-  const ctx = ensureAudio();
-  if (!ctx) return;
-  const notes = [523.25, 659.25, 783.99, 1046.5];
-  notes.forEach((n, idx) => {
-    try {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      const start = ctx.currentTime + idx * 0.09;
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(n, start);
-      gain.gain.setValueAtTime(0.001, start);
-      gain.gain.linearRampToValueAtTime(0.085, start + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.001, start + 0.38);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(start);
-      osc.stop(start + 0.4);
-    } catch {
-      // Ignore audio errors silently
-    }
-  });
-}
-
-export function createConfetti(canvas) {
-  const ctx = canvas.getContext("2d");
-  const colors = ["#ffd94a", "#ff4f6a", "#fff3b0", "#c77dff", "#ff9f1c", "#ffffff"];
-  let particles = [];
-  let rafId = null;
+export function startAmbientDust(canvas, colors, reduce) {
+  if (!canvas) return;
+  const palette = colors && colors.length ? colors : ['#ffe9a8'];
+  let ctx = null;
+  let W = 0;
+  let H = 0;
+  const parts = [];
+  const count = reduce ? 12 : 44;
 
   function resize() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
+    ctx = fitCanvas(canvas);
+    W = canvas.clientWidth;
+    H = canvas.clientHeight;
+  }
+
+  function spawn(p, initial) {
+    p.x = Math.random() * W;
+    p.y = initial ? Math.random() * H : H + 12;
+    p.r = 0.7 + Math.random() * 1.9;
+    p.vy = -(0.12 + Math.random() * 0.42);
+    p.vx = (Math.random() - 0.5) * 0.25;
+    p.tw = Math.random() * Math.PI * 2;
+    p.col = palette[(Math.random() * palette.length) | 0];
+    return p;
+  }
+
+  function step() {
+    ctx.clearRect(0, 0, W, H);
+    for (let i = 0; i < parts.length; i++) {
+      const p = parts[i];
+      p.tw += 0.05;
+      p.x += p.vx;
+      p.y += p.vy;
+      const al = 0.3 + 0.7 * Math.abs(Math.sin(p.tw));
+      ctx.globalAlpha = al;
+      ctx.fillStyle = p.col;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+      if (p.r > 1.4) {
+        ctx.globalAlpha = al * 0.22;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r * 3.4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      if (p.y < -24 || p.y > H + 24 || p.x < -24 || p.x > W + 24) {
+        spawn(p, false);
+      }
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(step);
   }
 
   resize();
-  window.addEventListener("resize", resize);
+  window.addEventListener('resize', resize);
+  for (let i = 0; i < count; i++) parts.push(spawn({}, true));
+  requestAnimationFrame(step);
+}
 
-  function frame() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    particles = particles.filter((p) => p.alpha > 0.02 && p.y < canvas.height + 40);
+export function createConfetti(canvas, colors, reduce) {
+  const palette = colors && colors.length
+    ? colors
+    : ['#ffd75a', '#fff3c4', '#ff3b3b', '#ff9a1a', '#ffffff', '#c80a2a'];
+  let ctx = null;
+  let W = 0;
+  let H = 0;
+  const parts = [];
+  let running = false;
 
-    for (const p of particles) {
+  function resize() {
+    ctx = fitCanvas(canvas);
+    W = canvas.clientWidth;
+    H = canvas.clientHeight;
+  }
+
+  function drawStar(r) {
+    ctx.beginPath();
+    for (let i = 0; i < 10; i++) {
+      const q = i % 2 ? r * 0.45 : r;
+      const a = (i * Math.PI) / 5 - Math.PI / 2;
+      ctx.lineTo(Math.cos(a) * q, Math.sin(a) * q);
+    }
+    ctx.closePath();
+  }
+
+  function makePiece(x, y, vx, vy, g) {
+    return {
+      x, y, vx, vy, g,
+      s: 5 + Math.random() * 6,
+      a: Math.random() * Math.PI * 2,
+      va: (Math.random() - 0.5) * 0.35,
+      shape: (Math.random() * 3) | 0,
+      col: palette[(Math.random() * palette.length) | 0],
+      life: 0,
+      max: 120 + Math.random() * 80,
+      flip: Math.random() * Math.PI * 2
+    };
+  }
+
+  function step() {
+    ctx.clearRect(0, 0, W, H);
+    for (let i = parts.length - 1; i >= 0; i--) {
+      const p = parts[i];
+      p.life++;
+      p.vy += p.g;
+      p.vx *= 0.986;
+      p.vy *= 0.988;
       p.x += p.vx;
       p.y += p.vy;
-      p.vy += p.gravity;
-      p.rot += p.vrot;
-      p.alpha -= p.decay;
-
+      p.a += p.va;
+      p.flip += 0.17;
+      const f = 1 - p.life / p.max;
+      if (f <= 0 || p.y > H + 40) {
+        parts.splice(i, 1);
+        continue;
+      }
       ctx.save();
-      ctx.globalAlpha = Math.max(0, p.alpha);
+      ctx.globalAlpha = Math.min(1, f * 1.7);
       ctx.translate(p.x, p.y);
-      ctx.rotate(p.rot);
-      ctx.fillStyle = p.color;
-      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.rotate(p.a);
+      ctx.scale(1, Math.abs(Math.cos(p.flip)) * 0.8 + 0.2);
+      ctx.fillStyle = p.col;
+      if (p.shape === 0) ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);
+      else if (p.shape === 1) {
+        ctx.beginPath();
+        ctx.arc(0, 0, p.s / 2.4, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        drawStar(p.s * 0.75);
+        ctx.fill();
+      }
       ctx.restore();
     }
-
-    if (particles.length > 0) {
-      rafId = requestAnimationFrame(frame);
+    if (parts.length) {
+      requestAnimationFrame(step);
     } else {
-      rafId = null;
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      running = false;
+      ctx.clearRect(0, 0, W, H);
     }
   }
 
-  function burst(count = 130) {
-    const cx = canvas.width * 0.5;
-    const cy = canvas.height * 0.46;
-
-    for (let i = 0; i < count; i += 1) {
-      const angle = Math.random() * Math.PI * 2;
-      const speed = 4 + Math.random() * 11;
-      particles.push({
-        x: cx + (Math.random() - 0.5) * 140,
-        y: cy + (Math.random() - 0.5) * 80,
-        vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed - 4.5,
-        gravity: 0.22 + Math.random() * 0.14,
-        w: 6 + Math.random() * 7,
-        h: 4 + Math.random() * 5,
-        rot: Math.random() * Math.PI * 2,
-        vrot: (Math.random() - 0.5) * 0.28,
-        alpha: 1,
-        decay: 0.008 + Math.random() * 0.008,
-        color: colors[Math.floor(Math.random() * colors.length)],
-      });
+  function kick() {
+    if (!running) {
+      running = true;
+      requestAnimationFrame(step);
     }
-
-    if (!rafId) rafId = requestAnimationFrame(frame);
   }
 
-  return { burst };
+  function burst(x, y, n = 80, power = 10) {
+    if (!canvas) return;
+    if (!ctx) resize();
+    const count = reduce ? Math.min(n, 24) : n;
+    for (let i = 0; i < count; i++) {
+      const ang = Math.random() * Math.PI * 2;
+      const sp = power * (0.3 + Math.random());
+      parts.push(
+        makePiece(
+          x,
+          y,
+          Math.cos(ang) * sp,
+          Math.sin(ang) * sp - 4 - Math.random() * 4,
+          0.24 + Math.random() * 0.12
+        )
+      );
+    }
+    kick();
+  }
+
+  function rain(n = 60) {
+    if (!canvas) return;
+    if (!ctx) resize();
+    const count = reduce ? Math.min(n, 20) : n;
+    for (let i = 0; i < count; i++) {
+      const p = makePiece(
+        Math.random() * W,
+        -20 - Math.random() * H * 0.6,
+        (Math.random() - 0.5) * 2,
+        2 + Math.random() * 2.5,
+        0.05
+      );
+      p.max = 260;
+      parts.push(p);
+    }
+    kick();
+  }
+
+  window.addEventListener('resize', () => {
+    if (ctx) resize();
+  });
+
+  return { burst, rain };
 }
