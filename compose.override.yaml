@@ -1,0 +1,4 @@
+services:
+  web:
+    environment:
+      TRUST_PROXY_HOPS: "1"
