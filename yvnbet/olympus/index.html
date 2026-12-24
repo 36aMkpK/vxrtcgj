@@ -5,20 +5,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0b0422">
-<title>Gates of Olympus · Հավաքիր 3 Զևս</title>
+<title>Gates of Olympus · +40% Բոնուս</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Noto+Sans+Armenian:wght@500;600;700;800;900&family=Noto+Serif+Armenian:wght@700;800;900&family=Playfair+Display:wght@800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./assets/css/base.css">
-<link rel="stylesheet" href="./assets/css/machine.css">
+<link rel="stylesheet" href="./assets/css/grid.css">
 <link rel="stylesheet" href="./assets/css/modal.css">
-<link rel="stylesheet" href="./assets/css/theme.css">
 </head>
-<body class="lp lp-olympus is-locked">
+<body class="ol-body is-locked">
 <div class="scene" aria-hidden="true">
   <div class="ol-bg"></div>
   <div class="ol-rays"></div>
-  <img class="ol-zeus" src="./assets/img/zeus.webp" alt="" width="540" height="720">
   <div class="ol-vignette"></div>
   <div class="ol-flash" id="olFlash"></div>
 </div>
@@ -33,62 +31,63 @@
 </div>
 
 <header class="top">
-  <div class="top-right">
-    <div class="lang" role="group" aria-label="Language">
-      <button type="button" data-lang="hy">ՀԱՅ</button>
-      <button type="button" data-lang="ru">РУС</button>
-    </div>
+  <div class="ol-mini-logo" aria-label="Gates of Olympus">
+    <span>GATES OF</span>
+    <strong>OLYMPUS</strong>
+  </div>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="hy">ՀԱՅ</button>
+    <button type="button" data-lang="ru">РУС</button>
   </div>
 </header>
 
-<main class="stage">
-  <div class="copy">
-    <img class="game-logo ol-topper" src="./assets/img/topper.webp" alt="Gates of Olympus" width="880" height="495">
-    <h1 class="h1"><span data-i18n="h1a"></span><span data-i18n="h1b"></span></h1>
-  </div>
-
-  <div class="game">
-    <div class="machine" id="machine">
-      <div class="cab">
-        <div class="marquee"><span class="bulbs t"></span><b data-i18n="marquee"></b><span class="bulbs b"></span></div>
-        <div class="reels" id="reels">
-          <div class="reel"><div class="strip"></div></div>
-          <div class="reel"><div class="strip"></div></div>
-          <div class="reel"><div class="strip"></div></div>
-          <div class="payline"></div>
-          <div class="wintag" aria-hidden="true"><i class="sym"></i><b>×3</b></div>
-        </div>
-      </div>
+<main class="ol-stage">
+  <section class="ol-board-col">
+    <div class="ol-banner-top" data-i18n="banner_top"></div>
+    <div class="ol-frame" id="machine">
+      <div class="ol-grid" id="grid" aria-label="Gates of Olympus 6x5 grid"></div>
     </div>
-  </div>
+    <div class="ol-controls">
+      <button class="ol-spin-btn" id="spinBtn" type="button" data-play>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg>
+        <span data-i18n="spin"></span>
+      </button>
+      <div class="hint" data-i18n="hint"></div>
+    </div>
+  </section>
 
-  <div class="act">
-    <button class="btn" id="spinBtn" type="button" data-play>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg>
-      <span data-i18n="spin"></span>
-    </button>
-    <div class="hint" data-i18n="hint"></div>
-  </div>
+  <aside class="ol-side" aria-hidden="true">
+    <div class="ol-diamond-logo">
+      <span class="ol-l1">GATES OF</span>
+      <span class="ol-l2">OLYMPUS</span>
+    </div>
+    <div class="ol-zeus-wrap">
+      <img class="ol-zeus" src="./assets/img/zeus.webp" alt="" width="500" height="667">
+    </div>
+    <div class="ol-side-sub" data-i18n="side_sub"></div>
+  </aside>
 </main>
 
 <footer class="legal"><p data-i18n="legal"></p></footer>
 
 <div class="lp-win" id="win" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="winTitle">
-  <div class="win-card">
+  <div class="win-plaque">
     <div class="win-rays"></div>
     <button class="win-close" type="button" data-close data-i18n-aria="close">&times;</button>
-    <img class="win-icon ol-win-icon" src="./assets/img/s06.webp" alt="" aria-hidden="true">
+    <img class="win-gem" src="./assets/img/s07.webp" alt="" aria-hidden="true">
     <div class="win-title" id="winTitle" data-i18n="win_title"></div>
     <div class="win-sub" data-i18n="win_sub"></div>
-    <div class="win-prize"><b data-i18n="prize_num"></b><span data-i18n="prize_unit"></span></div>
+    <div class="win-ribbon">
+      <b data-i18n="prize_num"></b>
+      <span data-i18n="prize_unit"></span>
+    </div>
     <div class="win-plus" data-i18n="prize_plus"></div>
-    <a class="btn" data-cta rel="noopener noreferrer" data-i18n="claim"></a>
-    <div class="win-steps" data-i18n="steps"></div>
+    <a class="ol-cta-btn" data-cta rel="noopener noreferrer" data-i18n="claim"></a>
     <p class="win-terms" data-i18n="terms"></p>
   </div>
 </div>
 
-<div class="sticky"><a class="btn" data-cta rel="noopener noreferrer" data-i18n="claim"></a></div>
+<div class="sticky"><a class="ol-cta-btn" data-cta rel="noopener noreferrer" data-i18n="claim"></a></div>
 <canvas id="lightning" aria-hidden="true"></canvas>
 <canvas id="confetti" aria-hidden="true"></canvas>
 

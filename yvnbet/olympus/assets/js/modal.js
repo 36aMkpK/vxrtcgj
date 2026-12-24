@@ -9,9 +9,9 @@ export function createWinModal(winEl, stickyEl, confetti) {
     if (!winEl) return;
     winEl.classList.add('show');
     winEl.setAttribute('aria-hidden', 'false');
-    const card = winEl.querySelector('.win-card').getBoundingClientRect();
-    confetti.burst(card.left + card.width / 2, card.top + 30, 110, 11);
-    setTimeout(() => confetti.rain(50), 350);
+    const card = winEl.querySelector('.win-plaque').getBoundingClientRect();
+    confetti.burst(card.left + card.width / 2, card.top + 30, 120, 12);
+    setTimeout(() => confetti.rain(55), 320);
   }
 
   function close() {
@@ -32,9 +32,7 @@ export function createWinModal(winEl, stickyEl, confetti) {
   }
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && winEl && winEl.classList.contains('show')) {
-      close();
-    }
+    if (e.key === 'Escape' && winEl && winEl.classList.contains('show')) close();
   });
 
   return { open, close, showSticky };

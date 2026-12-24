@@ -11,12 +11,12 @@ function fitCanvas(canvas) {
 
 export function startAmbientDust(canvas, colors, reduce) {
   if (!canvas) return;
-  const palette = colors && colors.length ? colors : ['#e0faff'];
+  const palette = colors && colors.length ? colors : ['#fff4c2'];
   let ctx = null;
   let W = 0;
   let H = 0;
   const parts = [];
-  const count = reduce ? 12 : 44;
+  const count = reduce ? 10 : 40;
 
   function resize() {
     ctx = fitCanvas(canvas);
@@ -48,15 +48,7 @@ export function startAmbientDust(canvas, colors, reduce) {
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
       ctx.fill();
-      if (p.r > 1.4) {
-        ctx.globalAlpha = al * 0.24;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r * 3.4, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      if (p.y < -24 || p.y > H + 24 || p.x < -24 || p.x > W + 24) {
-        spawn(p, false);
-      }
+      if (p.y < -24 || p.y > H + 24 || p.x < -24 || p.x > W + 24) spawn(p, false);
     }
     ctx.globalAlpha = 1;
     requestAnimationFrame(step);
@@ -84,18 +76,18 @@ export function createLightning(canvas, reduce) {
 
   function buildPath(x1, y1, x2, y2, jag, depth) {
     const segs = [];
-    const steps = depth === 0 ? 11 : 6;
+    const steps = depth === 0 ? 12 : 6;
     let px = x1;
     let py = y1;
     for (let i = 1; i <= steps; i++) {
       const t = i / steps;
       const end = i === steps;
-      const nx = end ? x2 : x1 + (x2 - x1) * t + (Math.random() - 0.5) * jag * (1 - t * 0.35);
+      const nx = end ? x2 : x1 + (x2 - x1) * t + (Math.random() - 0.5) * jag * (1 - t * 0.32);
       const ny = end ? y2 : y1 + (y2 - y1) * t + (Math.random() - 0.5) * (jag * 0.22);
       segs.push([px, py, nx, ny]);
-      if (depth === 0 && i > 1 && i < steps - 1 && Math.random() < 0.42) {
-        const bx = nx + (Math.random() - 0.5) * jag * 1.65;
-        const by = ny + 36 + Math.random() * 88;
+      if (depth === 0 && i > 1 && i < steps - 1 && Math.random() < 0.48) {
+        const bx = nx + (Math.random() - 0.5) * jag * 1.7;
+        const by = ny + 34 + Math.random() * 88;
         segs.push(...buildPath(nx, ny, bx, by, jag * 0.45, 1));
       }
       px = nx;
@@ -135,9 +127,9 @@ export function createLightning(canvas, reduce) {
       }
       const flicker = b.life % 3 === 0 ? 0.65 : 1;
       const a = Math.min(1, f * 1.35) * flicker;
-      strokeBolt(b.segs, 14 * f + 4, '#2dcfff', a * 0.45, 28);
-      strokeBolt(b.segs, 6 * f + 2, '#9ff2ff', a * 0.85, 14);
-      strokeBolt(b.segs, 2.5 * f + 1, '#ffffff', a, 6);
+      strokeBolt(b.segs, 16 * f + 4, '#ffd23a', a * 0.48, 30);
+      strokeBolt(b.segs, 7 * f + 2, '#9ff2ff', a * 0.9, 14);
+      strokeBolt(b.segs, 3 * f + 1, '#ffffff', a, 6);
     }
 
     for (let i = rings.length - 1; i >= 0; i--) {
@@ -149,13 +141,13 @@ export function createLightning(canvas, reduce) {
         continue;
       }
       ctx.save();
-      ctx.globalAlpha = (1 - p) * 0.9;
-      ctx.strokeStyle = '#9ef4ff';
-      ctx.shadowColor = '#2dcfff';
-      ctx.shadowBlur = 18;
+      ctx.globalAlpha = (1 - p) * 0.95;
+      ctx.strokeStyle = '#ffe97f';
+      ctx.shadowColor = '#ffd23a';
+      ctx.shadowBlur = 20;
       ctx.lineWidth = Math.max(1, 5 * (1 - p));
       ctx.beginPath();
-      ctx.arc(r.x, r.y, 14 + p * 74, 0, Math.PI * 2);
+      ctx.arc(r.x, r.y, 12 + p * 68, 0, Math.PI * 2);
       ctx.stroke();
       ctx.restore();
     }
@@ -181,7 +173,7 @@ export function createLightning(canvas, reduce) {
     const startX = fromX != null ? fromX : targetX + (Math.random() - 0.5) * 140;
     const startY = fromY != null ? fromY : -10;
     bolts.push({
-      segs: buildPath(startX, startY, targetX, targetY, 64, 0),
+      segs: buildPath(startX, startY, targetX, targetY, 62, 0),
       life: 0,
       max: 24
     });
@@ -199,7 +191,7 @@ export function createLightning(canvas, reduce) {
 export function createConfetti(canvas, colors, reduce) {
   const palette = colors && colors.length
     ? colors
-    : ['#ffd75a', '#fff3c4', '#4dd8ff', '#a86bff', '#ffffff', '#ff5a9e'];
+    : ['#ffd75a', '#fff3c4', '#4dd8ff', '#a86bff', '#ffffff', '#ff6495'];
   let ctx = null;
   let W = 0;
   let H = 0;
@@ -292,15 +284,7 @@ export function createConfetti(canvas, colors, reduce) {
     for (let i = 0; i < count; i++) {
       const ang = Math.random() * Math.PI * 2;
       const sp = power * (0.3 + Math.random());
-      parts.push(
-        makePiece(
-          x,
-          y,
-          Math.cos(ang) * sp,
-          Math.sin(ang) * sp - 4 - Math.random() * 4,
-          0.24 + Math.random() * 0.12
-        )
-      );
+      parts.push(makePiece(x, y, Math.cos(ang) * sp, Math.sin(ang) * sp - 4 - Math.random() * 4, 0.24 + Math.random() * 0.12));
     }
     kick();
   }
@@ -310,13 +294,7 @@ export function createConfetti(canvas, colors, reduce) {
     if (!ctx) resize();
     const count = reduce ? Math.min(n, 20) : n;
     for (let i = 0; i < count; i++) {
-      const p = makePiece(
-        Math.random() * W,
-        -20 - Math.random() * H * 0.6,
-        (Math.random() - 0.5) * 2,
-        2 + Math.random() * 2.5,
-        0.05
-      );
+      const p = makePiece(Math.random() * W, -20 - Math.random() * H * 0.6, (Math.random() - 0.5) * 2, 2 + Math.random() * 2.5, 0.05);
       p.max = 260;
       parts.push(p);
     }

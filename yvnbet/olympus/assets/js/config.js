@@ -15,12 +15,18 @@ export function resolveDestination() {
 }
 
 export const GAME_CONFIG = {
-  slug: 'gates-of-olympus',
-  symbols: ['s06', 's00', 's01', 's02', 's03', 's04', 's05', 's07'],
-  target: 's06',
-  startMid: ['s00', 's04', 's01'],
-  stripLength: 28,
-  modalDelayMs: 1300,
-  particleColors: ['#e0faff', '#7cecff', '#ffd75a', '#c9a6ff'],
-  confettiColors: ['#ffd75a', '#fff3c4', '#4dd8ff', '#a86bff', '#ffffff', '#ff5a9e']
+  slug: 'gates-of-olympus-6x5',
+  cols: 6,
+  rows: 5,
+  regularSymbols: ['s00', 's01', 's02', 's03', 's04', 's05', 's07'],
+  scatterSymbol: 's06',
+  // Dramatic scattered 4x Zeus placement matching demo video feel: [col, row]
+  scatterPositions: [
+    [1, 1],
+    [2, 2],
+    [3, 1],
+    [4, 3]
+  ],
+  particleColors: ['#fff4c2', '#ffd85a', '#9eefff', '#d5b0ff'],
+  confettiColors: ['#ffd75a', '#fff3c4', '#4dd8ff', '#a86bff', '#ffffff', '#ff6495']
 };

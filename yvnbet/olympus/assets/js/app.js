@@ -2,7 +2,7 @@ import { GAME_CONFIG, TOKEN_CONFIG, resolveDestination } from './config.js';
 import { createI18n } from './i18n.js';
 import { startAmbientDust, createConfetti, createLightning } from './fx.js';
 import { createWinModal } from './modal.js';
-import { initReels } from './reels.js';
+import { initGrid } from './grid.js';
 
 const reduce = Boolean(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 const params = (() => {
@@ -42,7 +42,7 @@ if (!isTokenAuthorized()) {
 
   const speed = params.has('fast') ? 0.04 : 1;
   const ms = (x) => Math.max(0, Math.round(x * speed));
-  const WON_KEY = `lpv3_won_${GAME_CONFIG.slug}`;
+  const WON_KEY = `lpv4_won_${GAME_CONFIG.slug}`;
 
   const store = {
     get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
@@ -51,7 +51,6 @@ if (!isTokenAuthorized()) {
   };
 
   if (params.has('reset') || params.has('autoplay')) store.del(WON_KEY);
-  if (params.has('instant')) document.body.classList.add('instant');
 
   document.querySelectorAll('.lang button').forEach((btn) => {
     btn.addEventListener('click', () => i18n.apply(btn.getAttribute('data-lang')));
@@ -59,9 +58,7 @@ if (!isTokenAuthorized()) {
 
   function bindCtas() {
     const dest = resolveDestination();
-    document.querySelectorAll('[data-cta]').forEach((el) => {
-      el.setAttribute('href', dest);
-    });
+    document.querySelectorAll('[data-cta]').forEach((el) => el.setAttribute('href', dest));
   }
   bindCtas();
   window.addEventListener('pageshow', bindCtas);
@@ -71,7 +68,7 @@ if (!isTokenAuthorized()) {
   const confetti = createConfetti(document.getElementById('confetti'), GAME_CONFIG.confettiColors, reduce);
   const modal = createWinModal(document.getElementById('win'), document.querySelector('.sticky'), confetti);
   const flashEl = document.getElementById('olFlash');
-  const machineEl = document.getElementById('machine');
+  const frameEl = document.getElementById('machine');
 
   function triggerFlashAndShake() {
     if (reduce) return;
@@ -80,29 +77,25 @@ if (!isTokenAuthorized()) {
       void flashEl.offsetWidth;
       flashEl.classList.add('hit');
     }
-    if (machineEl) {
-      machineEl.classList.remove('is-strike');
-      void machineEl.offsetWidth;
-      machineEl.classList.add('is-strike');
+    if (frameEl) {
+      frameEl.classList.remove('is-strike');
+      void frameEl.offsetWidth;
+      frameEl.classList.add('is-strike');
     }
   }
 
-  function strikeAllThreeZeus() {
-    const cells = Array.from(machineEl.querySelectorAll('.reel')).map(
-      (reel) => reel.querySelectorAll('.cell')[2]
-    );
-    cells.forEach((cell, idx) => {
-      if (!cell) return;
+  function strikeScatters(scatterEls) {
+    scatterEls.forEach((cell, idx) => {
       setTimeout(() => {
         const rect = cell.getBoundingClientRect();
         const tx = rect.left + rect.width / 2;
         const ty = rect.top + rect.height / 2;
         lightning.strike(tx, ty);
-        if (idx === 2) {
+        if (idx === scatterEls.length - 1) {
           lightning.strike(tx, ty, tx + 90, -10);
         }
         triggerFlashAndShake();
-        confetti.burst(tx, ty, idx === 2 ? 75 : 35, idx === 2 ? 11 : 8);
+        confetti.burst(tx, ty, idx === scatterEls.length - 1 ? 80 : 35, idx === scatterEls.length - 1 ? 11 : 8);
       }, ms(idx * 220));
     });
   }
@@ -121,23 +114,22 @@ if (!isTokenAuthorized()) {
     }
   }, true);
 
-  const game = initReels({
-    machine: machineEl,
+  const game = initGrid({
+    gridEl: document.getElementById('grid'),
     btn: document.getElementById('spinBtn'),
     config: GAME_CONFIG,
-    reduce,
     ms,
-    onWin: () => {
+    onWin: (scatterEls) => {
       store.set(WON_KEY, '1');
       document.body.classList.add('won');
-      strikeAllThreeZeus();
+      strikeScatters(scatterEls);
       if (!params.has('nomodal')) {
-        setTimeout(() => modal.open(), ms(1550));
+        setTimeout(() => modal.open(), ms(1500));
       }
     }
   });
 
   if (params.has('autoplay')) {
-    setTimeout(() => game.spin(), ms(500));
+    setTimeout(() => game.spin(), ms(450));
   }
 }
