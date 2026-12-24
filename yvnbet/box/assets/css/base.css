@@ -1,0 +1,103 @@
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body.ny-body{
+  --font:"Noto Sans Armenian","Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --display:"Noto Serif Armenian","Cinzel",Georgia,serif;
+  min-height:100vh;min-height:100svh;overflow-x:hidden;
+  display:flex;flex-direction:column;
+  font-family:var(--font);color:#fff;background:#0a0c18;
+  -webkit-tap-highlight-color:transparent;
+}
+html[lang="ru"] body.ny-body{--display:"Cinzel","Noto Serif Armenian",Georgia,serif}
+img,svg,canvas{display:block}
+button{font:inherit;color:inherit;background:none;border:0}
+a{color:inherit}
+
+/* Festive New Year background */
+.scene{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.scene>*{position:absolute}
+.ny-bg{inset:-2%;background:#0a0c18 url("../img/bg.webp") center 55%/cover no-repeat;animation:bgDrift 28s ease-in-out infinite alternate}
+@keyframes bgDrift{to{transform:scale(1.06)}}
+.ny-vignette{inset:0;background:
+  linear-gradient(180deg,rgba(8,10,22,.56) 0%,rgba(8,10,22,.18) 32%,rgba(8,10,22,.12) 66%,rgba(8,10,22,.78) 100%),
+  radial-gradient(ellipse 90% 70% at 50% 56%,transparent 45%,rgba(5,7,18,.58) 100%)}
+.ny-flash{inset:0;pointer-events:none;opacity:0;
+  background:radial-gradient(circle at 50% 52%,rgba(255,244,185,.9),rgba(255,195,70,.35) 36%,transparent 70%)}
+.ny-flash.hit{animation:nyFlash .75s ease-out}
+@keyframes nyFlash{0%{opacity:0}18%{opacity:.95}100%{opacity:0}}
+
+#snow,#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#snow{z-index:1}
+#confetti{z-index:95}
+
+/* Top header */
+.top{position:relative;z-index:8;width:100%;max-width:1280px;margin:0 auto;padding:14px 16px 6px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;
+  font:800 12px/1 "Cinzel","Montserrat",serif;letter-spacing:1.6px;color:#fff1bc;
+  background:rgba(14,16,32,.66);border:1.5px solid rgba(255,214,102,.52);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.brand-badge svg{width:16px;height:16px}
+
+.lang{display:flex;padding:3px;border-radius:999px;background:rgba(14,16,32,.66);
+  border:1.5px solid rgba(255,214,102,.42);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.lang button{cursor:pointer;padding:6px 11px;border-radius:999px;font:800 11px/1 var(--font);
+  letter-spacing:.5px;color:rgba(255,255,255,.78)}
+.lang button.on{background:linear-gradient(180deg,#ffe484,#d98a00);color:#2d1400}
+
+/* Stage */
+.stage{position:relative;z-index:4;flex:1 0 auto;width:100%;max-width:1200px;margin:0 auto;
+  padding:8px 16px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+
+.hero{text-align:center;max-width:780px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.ny-pill{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:999px;
+  font:800 11.5px/1.1 var(--font);letter-spacing:1.4px;text-transform:uppercase;color:#fff4c2;
+  background:linear-gradient(180deg,rgba(140,22,42,.82),rgba(80,12,26,.88));
+  border:1.5px solid rgba(255,214,102,.72);box-shadow:0 6px 20px rgba(0,0,0,.45),0 0 24px rgba(255,190,60,.24)}
+.hero-title{
+  font:900 clamp(24px,5.6vw,46px)/1.14 var(--display);letter-spacing:.3px;
+  background:linear-gradient(180deg,#ffffff 0%,#fff2b8 38%,#ffd24c 72%,#d68000 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 0 rgba(35,14,0,.92)) drop-shadow(0 12px 26px rgba(0,0,0,.65))}
+.hero-sub{font:600 clamp(13px,3vw,16px)/1.4 var(--font);color:rgba(255,244,220,.88);
+  text-shadow:0 2px 10px rgba(0,0,0,.75)}
+
+/* Direct Telegram CTA */
+.direct-cta{margin-top:6px;display:flex;justify-content:center;width:100%}
+.tg-btn{
+  position:relative;isolation:isolate;overflow:hidden;text-decoration:none;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  border-radius:999px;font:800 clamp(15px,3.8vw,18px)/1 var(--font);letter-spacing:.5px;
+  transition:transform .16s ease,filter .2s ease,box-shadow .2s ease
+}
+.tg-btn svg{width:21px;height:21px;flex-shrink:0}
+.tg-btn--subtle{
+  padding:13px 26px;color:#fff;
+  background:linear-gradient(180deg,rgba(42,171,238,.92),rgba(24,126,196,.96));
+  border:1.5px solid rgba(190,235,255,.72);
+  box-shadow:0 10px 26px rgba(0,0,0,.48),0 0 28px rgba(42,171,238,.36)
+}
+.tg-btn--subtle:hover{filter:brightness(1.08);transform:translateY(-2px)}
+.tg-btn--hero{
+  width:100%;padding:16px 24px;color:#fff;font-size:clamp(16px,4.2vw,19px);
+  background:linear-gradient(180deg,#35b8f5 0%,#1d8ed0 58%,#136ba8 100%);
+  border:2px solid #ffe488;
+  box-shadow:0 5px 0 #0b416b,0 14px 32px rgba(0,0,0,.55),0 0 34px rgba(53,184,245,.5);
+  animation:btnPulse 1.85s ease-in-out infinite
+}
+.tg-btn--hero::after{content:"";position:absolute;z-index:-1;top:-20%;bottom:-20%;left:-45%;width:30%;
+  transform:skewX(-22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);
+  animation:btnShine 2.9s ease-in-out infinite}
+.tg-btn--hero:hover{filter:brightness(1.08)}
+.tg-btn--hero:active{transform:translateY(3px);animation:none}
+@keyframes btnPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+@keyframes btnShine{0%,55%{left:-45%}85%,100%{left:125%}}
+
+.legal{position:relative;z-index:4;width:calc(100% - 28px);max-width:920px;margin:4px auto calc(14px + env(safe-area-inset-bottom));
+  padding:8px 14px;border-radius:12px;background:rgba(8,10,22,.62);border:1px solid rgba(255,255,255,.1);
+  font:500 10px/1.4 var(--font);color:rgba(255,255,255,.7);text-align:center}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+}

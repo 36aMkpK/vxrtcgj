@@ -1,0 +1,71 @@
+/* Luxury New Year prize reveal modal */
+.ny-win{
+  position:fixed;inset:0;z-index:85;display:grid;place-items:center;padding:24px 16px;overflow-y:auto;
+  background:rgba(6,8,20,.76);-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);
+  opacity:0;visibility:hidden;transition:opacity .38s ease,visibility .38s ease
+}
+.ny-win.show{opacity:1;visibility:visible}
+
+.win-card{
+  position:relative;width:min(440px,100%);padding:36px 24px 26px;border-radius:24px;text-align:center;
+  overflow:hidden;
+  background:
+    radial-gradient(120% 85% at 50% 0%,#4e142e 0%,#1a1033 52%,#0c0e21 100%);
+  border:3px solid #ffd459;
+  box-shadow:
+    0 0 0 4px rgba(80,46,0,.85),
+    0 0 80px rgba(255,198,65,.38),
+    0 28px 80px rgba(0,0,0,.78),
+    inset 0 1px 0 rgba(255,255,255,.28);
+  transform:translateY(32px) scale(.82);transition:transform .58s cubic-bezier(.2,1.5,.35,1)
+}
+.ny-win.show .win-card{transform:none}
+.win-card>*{position:relative;z-index:1}
+
+.win-card>.win-rays{
+  position:absolute;z-index:0;left:50%;top:12%;width:640px;height:640px;margin:-320px 0 0 -320px;
+  border-radius:50%;pointer-events:none;
+  background:repeating-conic-gradient(from 0deg,rgba(255,220,115,.16) 0 7deg,transparent 7deg 18deg);
+  -webkit-mask:radial-gradient(circle,#000 0 18%,transparent 58%);
+  mask:radial-gradient(circle,#000 0 18%,transparent 58%);
+  animation:raysSpin 18s linear infinite
+}
+@keyframes raysSpin{to{transform:rotate(360deg)}}
+
+.win-close{
+  position:absolute;z-index:4;top:12px;right:12px;width:32px;height:32px;border-radius:50%;cursor:pointer;
+  background:rgba(0,0,0,.35);border:1px solid rgba(255,215,90,.45);color:#fff;font:400 20px/30px var(--font)
+}
+
+.win-badge{
+  display:inline-flex;padding:5px 14px;border-radius:999px;margin-bottom:10px;
+  font:800 11px/1.1 var(--font);letter-spacing:1.6px;text-transform:uppercase;color:#fff5c4;
+  background:rgba(255,190,60,.16);border:1px solid rgba(255,215,90,.6)
+}
+
+.win-title{
+  font:900 clamp(22px,6.2vw,30px)/1.12 var(--display);letter-spacing:.4px;
+  background:linear-gradient(180deg,#ffffff 0%,#fff2b8 40%,#ffd24c 72%,#d68000 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 3px 0 rgba(45,18,0,.9))
+}
+
+.win-prize{
+  margin:16px auto 12px;padding:16px 18px;border-radius:16px;
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  background:linear-gradient(180deg,rgba(255,205,70,.16),rgba(130,22,42,.26));
+  border:2px solid #ffd557;
+  box-shadow:inset 0 2px 14px rgba(0,0,0,.45),0 0 28px rgba(255,195,55,.22)
+}
+.win-prize strong{
+  font:900 clamp(38px,11vw,54px)/1 "Cinzel","Montserrat",serif;letter-spacing:.5px;
+  background:linear-gradient(180deg,#fff 0%,#fff3ad 35%,#ffd13b 70%,#e07b00 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 3px 0 #3d1800)
+}
+.win-prize span{
+  font:900 clamp(14px,3.8vw,17px)/1 var(--font);letter-spacing:2.4px;text-transform:uppercase;color:#ffeeb5
+}
+
+.win-desc{margin:0 auto 20px;max-width:340px;font:600 13.5px/1.45 var(--font);color:rgba(255,246,225,.88)}
+.win-terms{margin-top:12px;font:500 10.5px/1.4 var(--font);color:rgba(255,255,255,.62)}
