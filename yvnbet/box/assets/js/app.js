@@ -27,7 +27,7 @@ document.querySelectorAll('[data-cta]').forEach((a) => {
 // Ambient snowfall
 initSnow(document.getElementById('snow'), FX_CONFIG.snowColors);
 
-// Interactive 3D box opening sequence
+// Grounded photorealistic box opening sequence
 const arena = document.getElementById('boxesArena');
 const flashEl = document.getElementById('nyFlash');
 const confettiEl = document.getElementById('confetti');
@@ -51,20 +51,20 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && winModal.classList.contains('show')) closeModal();
 });
 
-document.querySelectorAll('.box-slot').forEach((slot) => {
-  const btn = slot.querySelector('.gift-btn');
+document.querySelectorAll('.podium-slot').forEach((slot) => {
+  const btn = slot.querySelector('.gift-card');
   btn.addEventListener('click', () => {
     if (opened) return;
     opened = true;
 
     arena.classList.add('has-choice');
     slot.classList.add('is-chosen');
-    document.querySelectorAll('.gift-btn').forEach((b) => { b.disabled = true; });
+    document.querySelectorAll('.gift-card').forEach((b) => { b.disabled = true; });
 
-    // Step 1: Anticipation 3D shake
+    // Step 1: Grounded anticipation wiggle
     btn.classList.add('is-shaking');
 
-    // Step 2: Lid flips open + golden light beam + sky flash + confetti burst
+    // Step 2: Crossfade burst into photorealistic glowing open box + shockwave + confetti
     setTimeout(() => {
       btn.classList.remove('is-shaking');
       btn.classList.add('is-open');
@@ -79,12 +79,12 @@ document.querySelectorAll('.box-slot').forEach((slot) => {
       launchConfetti(
         confettiEl,
         rect.left + rect.width / 2,
-        rect.top + rect.height * 0.42,
+        rect.top + rect.height * 0.38,
         FX_CONFIG.confettiColors
       );
 
       // Step 3: Reveal prize modal
-      setTimeout(showModal, ms(760));
-    }, ms(580));
+      setTimeout(showModal, ms(820));
+    }, ms(540));
   });
 });

@@ -10,13 +10,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Montserrat:wght@600;700;800;900&family=Noto+Sans+Armenian:wght@500;600;700;800;900&family=Noto+Serif+Armenian:wght@700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./assets/css/base.css">
-<link rel="stylesheet" href="./assets/css/box3d.css">
+<link rel="stylesheet" href="./assets/css/stage3d.css">
 <link rel="stylesheet" href="./assets/css/modal.css">
 </head>
 <body class="ny-body">
 <div class="scene" aria-hidden="true">
   <div class="ny-bg"></div>
   <div class="ny-vignette"></div>
+  <div class="ny-spotlight"></div>
   <div class="ny-flash" id="nyFlash"></div>
 </div>
 <canvas id="snow" aria-hidden="true"></canvas>
@@ -41,115 +42,64 @@
     <p class="hero-sub" data-i18n="subline"></p>
   </section>
 
-  <!-- 3 Interactive True 3D Gift Boxes -->
-  <section class="boxes-arena" id="boxesArena" aria-label="Bonus Boxes">
-    <div class="box-slot" data-box="0">
-      <button type="button" class="gift-btn" data-theme="crimson" data-i18n-aria="box_aria">
-        <span class="gift-shadow" aria-hidden="true"></span>
-        <span class="gift-beam" aria-hidden="true"></span>
-        <span class="gift-3d" aria-hidden="true">
-          <span class="box-base">
-            <span class="face front"><span class="ribbon-v"></span></span>
-            <span class="face back"><span class="ribbon-v"></span></span>
-            <span class="face left"><span class="ribbon-v"></span></span>
-            <span class="face right"><span class="ribbon-v"></span></span>
-            <span class="face bottom"></span>
-            <span class="face inside"></span>
-          </span>
-          <span class="box-lid">
-            <span class="lid-top">
-              <span class="ribbon-h"></span>
-              <span class="ribbon-v"></span>
-              <span class="bow">
-                <span class="loop l1"></span>
-                <span class="loop l2"></span>
-                <span class="loop l3"></span>
-                <span class="loop l4"></span>
-                <span class="knot"></span>
-              </span>
-            </span>
-            <span class="lid-front"><span class="ribbon-v"></span></span>
-            <span class="lid-back"><span class="ribbon-v"></span></span>
-            <span class="lid-left"><span class="ribbon-v"></span></span>
-            <span class="lid-right"><span class="ribbon-v"></span></span>
-          </span>
+  <!-- 3 Photorealistic Velvet Gift Boxes Seated on Luxury Marble & Gold Pedestals -->
+  <section class="podium-stage" id="boxesArena" aria-label="Bonus Boxes">
+    <div class="podium-slot" data-box="0">
+      <button type="button" class="gift-card" data-color="red" data-i18n-aria="box_aria">
+        <span class="gift-media">
+          <span class="burst-ring" aria-hidden="true"></span>
+          <span class="burst-beam" aria-hidden="true"></span>
+          <span class="gift-contact-shadow" aria-hidden="true"></span>
+          <img class="img-closed" src="./assets/img/box_red_closed.webp" alt="" width="480" height="480" draggable="false">
+          <img class="img-open" src="./assets/img/box_red_open.webp" alt="" width="480" height="480" draggable="false">
+        </span>
+        <span class="pedestal" aria-hidden="true">
+          <span class="ped-top"></span>
+          <span class="ped-body"></span>
+          <span class="ped-rim"></span>
         </span>
         <span class="box-tag" data-i18n="box_1"></span>
       </button>
     </div>
 
-    <div class="box-slot is-center" data-box="1">
-      <button type="button" class="gift-btn" data-theme="royal" data-i18n-aria="box_aria">
-        <span class="gift-shadow" aria-hidden="true"></span>
-        <span class="gift-beam" aria-hidden="true"></span>
-        <span class="gift-3d" aria-hidden="true">
-          <span class="box-base">
-            <span class="face front"><span class="ribbon-v"></span></span>
-            <span class="face back"><span class="ribbon-v"></span></span>
-            <span class="face left"><span class="ribbon-v"></span></span>
-            <span class="face right"><span class="ribbon-v"></span></span>
-            <span class="face bottom"></span>
-            <span class="face inside"></span>
-          </span>
-          <span class="box-lid">
-            <span class="lid-top">
-              <span class="ribbon-h"></span>
-              <span class="ribbon-v"></span>
-              <span class="bow">
-                <span class="loop l1"></span>
-                <span class="loop l2"></span>
-                <span class="loop l3"></span>
-                <span class="loop l4"></span>
-                <span class="knot"></span>
-              </span>
-            </span>
-            <span class="lid-front"><span class="ribbon-v"></span></span>
-            <span class="lid-back"><span class="ribbon-v"></span></span>
-            <span class="lid-left"><span class="ribbon-v"></span></span>
-            <span class="lid-right"><span class="ribbon-v"></span></span>
-          </span>
+    <div class="podium-slot is-center" data-box="1">
+      <button type="button" class="gift-card" data-color="blue" data-i18n-aria="box_aria">
+        <span class="gift-media">
+          <span class="burst-ring" aria-hidden="true"></span>
+          <span class="burst-beam" aria-hidden="true"></span>
+          <span class="gift-contact-shadow" aria-hidden="true"></span>
+          <img class="img-closed" src="./assets/img/box_blue_closed.webp" alt="" width="480" height="480" draggable="false">
+          <img class="img-open" src="./assets/img/box_blue_open.webp" alt="" width="480" height="480" draggable="false">
+        </span>
+        <span class="pedestal" aria-hidden="true">
+          <span class="ped-top"></span>
+          <span class="ped-body"></span>
+          <span class="ped-rim"></span>
         </span>
         <span class="box-tag" data-i18n="box_2"></span>
       </button>
     </div>
 
-    <div class="box-slot" data-box="2">
-      <button type="button" class="gift-btn" data-theme="emerald" data-i18n-aria="box_aria">
-        <span class="gift-shadow" aria-hidden="true"></span>
-        <span class="gift-beam" aria-hidden="true"></span>
-        <span class="gift-3d" aria-hidden="true">
-          <span class="box-base">
-            <span class="face front"><span class="ribbon-v"></span></span>
-            <span class="face back"><span class="ribbon-v"></span></span>
-            <span class="face left"><span class="ribbon-v"></span></span>
-            <span class="face right"><span class="ribbon-v"></span></span>
-            <span class="face bottom"></span>
-            <span class="face inside"></span>
-          </span>
-          <span class="box-lid">
-            <span class="lid-top">
-              <span class="ribbon-h"></span>
-              <span class="ribbon-v"></span>
-              <span class="bow">
-                <span class="loop l1"></span>
-                <span class="loop l2"></span>
-                <span class="loop l3"></span>
-                <span class="loop l4"></span>
-                <span class="knot"></span>
-              </span>
-            </span>
-            <span class="lid-front"><span class="ribbon-v"></span></span>
-            <span class="lid-back"><span class="ribbon-v"></span></span>
-            <span class="lid-left"><span class="ribbon-v"></span></span>
-            <span class="lid-right"><span class="ribbon-v"></span></span>
-          </span>
+    <div class="podium-slot" data-box="2">
+      <button type="button" class="gift-card" data-color="green" data-i18n-aria="box_aria">
+        <span class="gift-media">
+          <span class="burst-ring" aria-hidden="true"></span>
+          <span class="burst-beam" aria-hidden="true"></span>
+          <span class="gift-contact-shadow" aria-hidden="true"></span>
+          <img class="img-closed" src="./assets/img/box_green_closed.webp" alt="" width="480" height="480" draggable="false">
+          <img class="img-open" src="./assets/img/box_green_open.webp" alt="" width="480" height="480" draggable="false">
+        </span>
+        <span class="pedestal" aria-hidden="true">
+          <span class="ped-top"></span>
+          <span class="ped-body"></span>
+          <span class="ped-rim"></span>
         </span>
         <span class="box-tag" data-i18n="box_3"></span>
       </button>
     </div>
   </section>
 
-  <!-- Direct Telegram CTA below boxes too -->
+  <!-- Direct Telegram CTA -->
   <div class="direct-cta">
     <a class="tg-btn tg-btn--subtle" data-cta rel="noopener noreferrer">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.8 4.6c.2-.9-.5-1.5-1.3-1.2L2.8 10.2c-.9.3-.9 1.6 0 1.9l4.4 1.4 10.3-6.4c.5-.3.9.2.5.6l-8.4 7.7-.3 4.5c.4 0 .6-.2.9-.4l2.2-2.1 4.5 3.3c.8.5 1.4.2 1.6-.8l3.3-15.3z" fill="currentColor"/></svg>
