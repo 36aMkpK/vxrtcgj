@@ -112,10 +112,13 @@
   box-shadow: 0 14px 28px rgba(0, 0, 0, 0.65), 0 0 24px rgba(255, 200, 48, 0.48);
 }
 
-.modal-badge-icon svg {
+.modal-badge-icon svg,
+.modal-badge-icon img {
   width: 100%;
   height: 100%;
   display: block;
+  object-fit: contain;
+  user-select: none;
 }
 
 .modal-headline {

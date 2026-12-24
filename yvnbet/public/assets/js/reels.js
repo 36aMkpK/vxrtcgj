@@ -1,5 +1,5 @@
 import { GAME_CONFIG } from "./config.js";
-import { SYMBOL_KEYS, getSymbolSvg } from "./symbols.js";
+import { SYMBOL_KEYS, getSymbolMarkup } from "./symbols.js";
 import { playTick } from "./fx.js";
 
 function randomKey(exclude = null) {
@@ -13,7 +13,7 @@ function randomKey(exclude = null) {
 function buildCell(key, isWinner = false) {
   const cell = document.createElement("div");
   cell.className = isWinner ? "reel-cell is-winner" : "reel-cell";
-  cell.innerHTML = getSymbolSvg(key);
+  cell.innerHTML = getSymbolMarkup(key);
   return cell;
 }
 
@@ -68,7 +68,6 @@ export function createReelEngine(gridEl) {
         const targetOffset = (seq.length - 3) * h;
         const duration = GAME_CONFIG.spinDurationsMs[colIdx];
 
-        // Force layout before starting smooth deceleration
         void strip.offsetHeight;
         viewports[colIdx].classList.add("is-spinning");
 
@@ -81,7 +80,6 @@ export function createReelEngine(gridEl) {
           viewports[colIdx].classList.remove("is-spinning");
           playTick(240 + colIdx * 95);
 
-          // Highlight the middle winning cell (row index 1 of final 3)
           const cells = strip.querySelectorAll(".reel-cell");
           const winCell = cells[cells.length - 2];
           if (winCell) winCell.classList.add("is-winner");
