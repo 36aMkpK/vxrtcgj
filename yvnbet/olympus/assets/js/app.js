@@ -1,6 +1,6 @@
 import { GAME_CONFIG, TOKEN_CONFIG, resolveDestination } from './config.js';
 import { createI18n } from './i18n.js';
-import { startAmbientDust, createConfetti } from './fx.js';
+import { startAmbientDust, createConfetti, createLightning } from './fx.js';
 import { createWinModal } from './modal.js';
 import { initReels } from './reels.js';
 
@@ -67,9 +67,45 @@ if (!isTokenAuthorized()) {
   window.addEventListener('pageshow', bindCtas);
 
   startAmbientDust(document.getElementById('fx'), GAME_CONFIG.particleColors, reduce);
+  const lightning = createLightning(document.getElementById('lightning'), reduce);
   const confetti = createConfetti(document.getElementById('confetti'), GAME_CONFIG.confettiColors, reduce);
   const modal = createWinModal(document.getElementById('win'), document.querySelector('.sticky'), confetti);
   const flashEl = document.getElementById('olFlash');
+  const machineEl = document.getElementById('machine');
+
+  function triggerFlashAndShake() {
+    if (reduce) return;
+    if (flashEl) {
+      flashEl.classList.remove('hit');
+      void flashEl.offsetWidth;
+      flashEl.classList.add('hit');
+    }
+    if (machineEl) {
+      machineEl.classList.remove('is-strike');
+      void machineEl.offsetWidth;
+      machineEl.classList.add('is-strike');
+    }
+  }
+
+  function strikeAllThreeZeus() {
+    const cells = Array.from(machineEl.querySelectorAll('.reel')).map(
+      (reel) => reel.querySelectorAll('.cell')[2]
+    );
+    cells.forEach((cell, idx) => {
+      if (!cell) return;
+      setTimeout(() => {
+        const rect = cell.getBoundingClientRect();
+        const tx = rect.left + rect.width / 2;
+        const ty = rect.top + rect.height / 2;
+        lightning.strike(tx, ty);
+        if (idx === 2) {
+          lightning.strike(tx, ty, tx + 90, -10);
+        }
+        triggerFlashAndShake();
+        confetti.burst(tx, ty, idx === 2 ? 75 : 35, idx === 2 ? 11 : 8);
+      }, ms(idx * 220));
+    });
+  }
 
   if (store.get(WON_KEY)) {
     document.body.classList.add('won', 'won-before');
@@ -86,22 +122,17 @@ if (!isTokenAuthorized()) {
   }, true);
 
   const game = initReels({
-    machine: document.getElementById('machine'),
+    machine: machineEl,
     btn: document.getElementById('spinBtn'),
     config: GAME_CONFIG,
     reduce,
     ms,
-    onWin: ({ x, y }) => {
+    onWin: () => {
       store.set(WON_KEY, '1');
       document.body.classList.add('won');
-      if (flashEl && !reduce) {
-        flashEl.classList.remove('hit');
-        void flashEl.offsetWidth;
-        flashEl.classList.add('hit');
-      }
-      confetti.burst(x, y, 90, 10);
+      strikeAllThreeZeus();
       if (!params.has('nomodal')) {
-        setTimeout(() => modal.open(), ms(GAME_CONFIG.modalDelayMs));
+        setTimeout(() => modal.open(), ms(1550));
       }
     }
   });
