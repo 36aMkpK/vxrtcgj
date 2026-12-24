@@ -1,31 +1,26 @@
-.ol-banner-top{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  padding:7px 20px;border-radius:999px;
-  font:900 clamp(11px,3vw,14px)/1.1 var(--font);letter-spacing:1.4px;text-transform:uppercase;
-  color:#fff6c8;text-shadow:0 2px 4px rgba(0,0,0,.6);
-  background:linear-gradient(180deg,rgba(78,24,128,.9),rgba(34,8,64,.92));
-  border:2px solid #f7ca44;
-  box-shadow:0 6px 20px rgba(0,0,0,.45),0 0 22px rgba(255,205,70,.3);
-}
-.ol-banner-top b{color:#ffe45c}
-
-/* Ornate carved-gold Greek temple slot frame matching demo video */
+/* Ornate carved-gold Greek temple frame with SVG corner flourishes */
 .ol-frame{
-  position:relative;width:100%;padding:clamp(6px,1.2vw,11px);border-radius:14px;
-  background:linear-gradient(160deg,#fff3b0 0%,#f0bc38 18%,#9c6100 42%,#f7cf54 66%,#854f00 86%,#ffe696 100%);
+  position:relative;z-index:3;width:100%;
+  padding:clamp(8px,1.4vw,14px);
+  border-radius:16px;
+  background:linear-gradient(160deg,#fff6be 0%,#f0be3b 16%,#8c5200 38%,#ffd662 56%,#784400 80%,#ffe99e 100%);
   box-shadow:
-    0 0 0 3px #3a1f00,
-    0 24px 60px rgba(0,0,0,.68),
-    0 0 70px rgba(255,190,60,.28),
-    inset 0 2px 0 rgba(255,255,255,.85),
-    inset 0 -3px 0 rgba(0,0,0,.35);
+    0 0 0 3px #361b00,
+    0 0 0 5px rgba(255,215,90,.28),
+    0 24px 64px rgba(0,0,0,.7),
+    0 0 60px rgba(255,190,65,.28),
+    inset 0 2px 0 rgba(255,255,255,.9),
+    inset 0 -3px 0 rgba(0,0,0,.4);
 }
-.ol-frame::before,.ol-frame::after{
-  content:"⚡";position:absolute;top:-12px;font-size:18px;line-height:1;
-  color:#ffe97f;filter:drop-shadow(0 0 8px rgba(80,220,255,.95));pointer-events:none
+
+.corner-ornament{
+  position:absolute;z-index:5;width:clamp(22px,3.6vw,34px);height:clamp(22px,3.6vw,34px);
+  pointer-events:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))
 }
-.ol-frame::before{left:14px}
-.ol-frame::after{right:14px}
+.corner-ornament.tl{top:-3px;left:-3px}
+.corner-ornament.tr{top:-3px;right:-3px;transform:scaleX(-1)}
+.corner-ornament.bl{bottom:-3px;left:-3px;transform:scaleY(-1)}
+.corner-ornament.br{bottom:-3px;right:-3px;transform:scale(-1,-1)}
 
 .ol-frame.is-strike{animation:thunderShake .36s cubic-bezier(.36,.07,.19,.97)}
 @keyframes thunderShake{
@@ -37,57 +32,61 @@
   75%{transform:translate(-2px,1px)}
 }
 
-/* Deep royal purple engraved 6x5 board with vertical gold dividers */
+/* Rich translucent royal-violet 6x5 board with almost-square cells */
 .ol-grid{
-  position:relative;overflow:hidden;border-radius:9px;
+  position:relative;overflow:hidden;border-radius:10px;
   display:grid;
   grid-template-columns:repeat(6,minmax(0,1fr));
   grid-template-rows:repeat(5,minmax(0,1fr));
-  aspect-ratio:6 / 4.25;
+  aspect-ratio:6 / 4.85;
   background:
     repeating-linear-gradient(
       90deg,
-      rgba(255,212,90,0) 0,
-      rgba(255,212,90,0) calc(100%/6 - 1.5px),
-      rgba(255,212,90,.62) calc(100%/6 - 1.5px),
-      rgba(255,212,90,.62) calc(100%/6)
+      transparent 0,
+      transparent calc(100%/6 - 1.5px),
+      rgba(255,214,102,.46) calc(100%/6 - 1.5px),
+      rgba(255,214,102,.46) calc(100%/6)
     ),
-    radial-gradient(ellipse at 50% 0%,#52216f 0%,#30114a 52%,#1d0833 100%);
-  box-shadow:inset 0 0 28px rgba(0,0,0,.62),inset 0 0 0 2px rgba(255,215,90,.55);
+    radial-gradient(ellipse 90% 65% at 50% 10%,rgba(116,44,158,.72) 0%,rgba(54,18,86,.88) 54%,rgba(28,8,52,.94) 100%);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  box-shadow:
+    inset 0 0 34px rgba(0,0,0,.62),
+    inset 0 0 0 2px rgba(255,218,105,.52);
 }
 
 .ol-cell{
-  position:relative;display:grid;place-items:center;padding:clamp(2px,.55vw,6px);
+  position:relative;display:grid;place-items:center;
+  padding:clamp(3px,.6vw,7px);
   overflow:visible;
   transition:transform .2s;
 }
 .ol-cell img{
-  width:92%;height:92%;object-fit:contain;
-  filter:drop-shadow(0 4px 6px rgba(0,0,0,.55));
+  width:90%;height:90%;object-fit:contain;
+  filter:drop-shadow(0 5px 7px rgba(0,0,0,.55));
   pointer-events:none;
 }
 
-/* Scatter Zeus card (glowing gold lightning border + SCATTER ribbon like demo video!) */
+/* Ornate Scatter Zeus card matching demo video */
 .ol-cell.is-scatter{z-index:2}
 .ol-cell.is-scatter .sc-wrap{
-  position:relative;width:96%;height:96%;border-radius:10px;padding:2px;
-  background:linear-gradient(160deg,#fff7c4,#ffd23a,#ff8e00,#ffe875);
-  box-shadow:0 0 18px rgba(255,210,70,.9),0 0 32px rgba(70,210,255,.55);
+  position:relative;width:96%;height:96%;border-radius:10px;padding:2.5px;
+  background:linear-gradient(155deg,#fffbe0 0%,#ffd23a 35%,#e07b00 65%,#ffea85 100%);
+  box-shadow:0 0 18px rgba(255,215,75,.95),0 0 32px rgba(70,210,255,.55);
 }
 .ol-cell.is-scatter .sc-wrap img{
-  width:100%;height:100%;object-fit:cover;border-radius:8px;filter:none;
+  width:100%;height:100%;object-fit:cover;border-radius:7.5px;filter:none;
 }
 .ol-cell.is-scatter .sc-badge{
-  position:absolute;left:50%;bottom:-3px;transform:translateX(-50%);
-  padding:2px 6px;border-radius:5px;white-space:nowrap;
-  font:900 clamp(7px,1.4vw,10px)/1.05 "Montserrat",sans-serif;letter-spacing:.6px;
-  color:#3a1900;
-  background:linear-gradient(180deg,#fff6b5,#ffcb28 58%,#d87a00);
-  border:1px solid #fffbe0;
-  box-shadow:0 2px 6px rgba(0,0,0,.65);
+  position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);
+  padding:2px 7px;border-radius:5px;white-space:nowrap;
+  font:900 clamp(6.5px,1.35vw,9.5px)/1.05 "Cinzel","Montserrat",sans-serif;letter-spacing:.7px;
+  color:#381600;
+  background:linear-gradient(180deg,#fff9c4,#ffcb28 58%,#d47600);
+  border:1px solid #fffce0;
+  box-shadow:0 2px 6px rgba(0,0,0,.7);
 }
 
-/* Fall-out & tumble-in physics */
+/* Tumble fall-out & drop-in physics */
 .ol-cell.drop-out{
   animation:tumbleOut .36s cubic-bezier(.55,.05,.85,.45) forwards;
 }
@@ -104,7 +103,6 @@
   100%{transform:translateY(0);opacity:1}
 }
 
-/* Struck Scatter celebration */
 .ol-cell.is-scatter.hit .sc-wrap{
   animation:scatterPulse .48s ease-in-out infinite alternate;
 }

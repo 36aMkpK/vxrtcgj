@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0b0422">
+<meta name="theme-color" content="#12072c">
 <title>Gates of Olympus · +40% Բոնուս</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Noto+Sans+Armenian:wght@500;600;700;800;900&family=Noto+Serif+Armenian:wght@700;800;900&family=Playfair+Display:wght@800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Montserrat:wght@600;700;800;900&family=Noto+Sans+Armenian:wght@500;600;700;800;900&family=Noto+Serif+Armenian:wght@700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./assets/css/base.css">
 <link rel="stylesheet" href="./assets/css/grid.css">
 <link rel="stylesheet" href="./assets/css/modal.css">
@@ -24,17 +24,16 @@
 
 <div class="gate" id="tokenGate" role="alertdialog" aria-modal="true" hidden>
   <div class="gate-card">
-    <div class="gate-icon" aria-hidden="true">⚡</div>
+    <svg class="gate-bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" fill="url(#boltGrad)"/>
+      <defs><linearGradient id="boltGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff8c4"/><stop offset="100%" stop-color="#ffb800"/></linearGradient></defs>
+    </svg>
     <h2 data-i18n="gate_title">Մուտքը սահմանափակ է</h2>
     <p data-i18n="gate_desc">Այս էջը բացվում է միայն վավեր տոկենային հղումով։</p>
   </div>
 </div>
 
 <header class="top">
-  <div class="ol-mini-logo" aria-label="Gates of Olympus">
-    <span>GATES OF</span>
-    <strong>OLYMPUS</strong>
-  </div>
+  <div class="top-spacer"></div>
   <div class="lang" role="group" aria-label="Language">
     <button type="button" data-lang="hy">ՀԱՅ</button>
     <button type="button" data-lang="ru">РУС</button>
@@ -42,29 +41,88 @@
 </header>
 
 <main class="ol-stage">
+  <!-- Left panel (desktop): Pragmatic-style ornate side plaques -->
+  <aside class="ol-left" aria-hidden="true">
+    <div class="side-plaque side-plaque--bonus">
+      <span class="sp-label" data-i18n="prize_unit">ԲՈՆՈՒՍ</span>
+      <strong class="sp-value">+40%</strong>
+      <span class="sp-sub">YVNBET</span>
+    </div>
+    <div class="side-plaque side-plaque--scatter">
+      <span class="sp-label">4× SCATTER</span>
+      <img src="./assets/img/s06.webp" alt="" width="76" height="76">
+      <span class="sp-sub" data-i18n="side_sub">Հավաքիր 4 Զևս</span>
+    </div>
+  </aside>
+
+  <!-- Center: Authentic 6x5 Gates of Olympus board -->
   <section class="ol-board-col">
-    <div class="ol-banner-top" data-i18n="banner_top"></div>
+    <!-- Mobile hero header with floating Zeus + SVG crest -->
+    <div class="ol-mobile-hero" aria-hidden="true">
+      <img class="ol-zeus-mobile" src="./assets/img/zeus.webp" alt="" width="500" height="667">
+      <svg class="ol-crest ol-crest--mobile" viewBox="0 0 360 112" role="img" aria-label="Gates of Olympus">
+        <defs>
+          <linearGradient id="crestBgM" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6c25b8"/><stop offset="55%" stop-color="#3c0e70"/><stop offset="100%" stop-color="#1e063b"/></linearGradient>
+          <linearGradient id="goldM" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fffce0"/><stop offset="38%" stop-color="#ffd95a"/><stop offset="72%" stop-color="#d88600"/><stop offset="100%" stop-color="#ffe896"/></linearGradient>
+          <linearGradient id="txtGoldM" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="35%" stop-color="#fff0a6"/><stop offset="70%" stop-color="#ffc324"/><stop offset="100%" stop-color="#c96800"/></linearGradient>
+          <filter id="dropM" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#000" flood-opacity="0.65"/></filter>
+        </defs>
+        <g filter="url(#dropM)">
+          <path d="M58 14 L302 14 L344 56 L302 98 L58 98 L16 56 Z" fill="url(#crestBgM)" stroke="url(#goldM)" stroke-width="4.5" stroke-linejoin="round"/>
+          <path d="M64 22 L296 22 L332 56 L296 90 L64 90 L28 56 Z" fill="none" stroke="rgba(255,235,140,.5)" stroke-width="1.5"/>
+          <circle cx="38" cy="56" r="5" fill="url(#goldM)"/>
+          <circle cx="322" cy="56" r="5" fill="url(#goldM)"/>
+          <text x="180" y="45" text-anchor="middle" font-family="Cinzel, serif" font-weight="800" font-size="16" letter-spacing="4" fill="url(#goldM)">GATES OF</text>
+          <text x="180" y="81" text-anchor="middle" font-family="Cinzel, serif" font-weight="900" font-size="40" letter-spacing="1.5" fill="url(#txtGoldM)" stroke="#381400" stroke-width="1.2" paint-order="stroke">OLYMPUS</text>
+        </g>
+      </svg>
+    </div>
+
     <div class="ol-frame" id="machine">
+      <svg class="corner-ornament tl" viewBox="0 0 36 36" aria-hidden="true"><path d="M2 34V12C2 6.5 6.5 2 12 2h22v5H13C9.7 7 7 9.7 7 13v21H2z" fill="#ffd962"/><circle cx="14" cy="14" r="3.5" fill="#fff8d1"/></svg>
+      <svg class="corner-ornament tr" viewBox="0 0 36 36" aria-hidden="true"><path d="M2 34V12C2 6.5 6.5 2 12 2h22v5H13C9.7 7 7 9.7 7 13v21H2z" fill="#ffd962"/><circle cx="14" cy="14" r="3.5" fill="#fff8d1"/></svg>
+      <svg class="corner-ornament bl" viewBox="0 0 36 36" aria-hidden="true"><path d="M2 34V12C2 6.5 6.5 2 12 2h22v5H13C9.7 7 7 9.7 7 13v21H2z" fill="#ffd962"/><circle cx="14" cy="14" r="3.5" fill="#fff8d1"/></svg>
+      <svg class="corner-ornament br" viewBox="0 0 36 36" aria-hidden="true"><path d="M2 34V12C2 6.5 6.5 2 12 2h22v5H13C9.7 7 7 9.7 7 13v21H2z" fill="#ffd962"/><circle cx="14" cy="14" r="3.5" fill="#fff8d1"/></svg>
       <div class="ol-grid" id="grid" aria-label="Gates of Olympus 6x5 grid"></div>
     </div>
-    <div class="ol-controls">
-      <button class="ol-spin-btn" id="spinBtn" type="button" data-play>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg>
-        <span data-i18n="spin"></span>
+
+    <!-- Pragmatic-style dark translucent HUD bar -->
+    <div class="ol-hud">
+      <div class="hud-info">
+        <div class="hud-badge"><b>4× SCATTER</b> → <span>+40%</span></div>
+        <div class="hint" data-i18n="hint"></div>
+      </div>
+      <button class="ol-spin-round" id="spinBtn" type="button" data-play aria-label="Spin">
+        <span class="spin-ring">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg>
+        </span>
+        <span class="spin-label" data-i18n="spin"></span>
       </button>
-      <div class="hint" data-i18n="hint"></div>
     </div>
   </section>
 
+  <!-- Right column (desktop): Ornate Crest + Large Floating Zeus -->
   <aside class="ol-side" aria-hidden="true">
-    <div class="ol-diamond-logo">
-      <span class="ol-l1">GATES OF</span>
-      <span class="ol-l2">OLYMPUS</span>
-    </div>
+    <svg class="ol-crest ol-crest--desktop" viewBox="0 0 360 112" role="img" aria-label="Gates of Olympus">
+      <defs>
+        <linearGradient id="crestBgD" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6c25b8"/><stop offset="55%" stop-color="#3c0e70"/><stop offset="100%" stop-color="#1e063b"/></linearGradient>
+        <linearGradient id="goldD" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fffce0"/><stop offset="38%" stop-color="#ffd95a"/><stop offset="72%" stop-color="#d88600"/><stop offset="100%" stop-color="#ffe896"/></linearGradient>
+        <linearGradient id="txtGoldD" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="35%" stop-color="#fff0a6"/><stop offset="70%" stop-color="#ffc324"/><stop offset="100%" stop-color="#c96800"/></linearGradient>
+        <filter id="dropD" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#000" flood-opacity="0.65"/></filter>
+      </defs>
+      <g filter="url(#dropD)">
+        <path d="M58 14 L302 14 L344 56 L302 98 L58 98 L16 56 Z" fill="url(#crestBgD)" stroke="url(#goldD)" stroke-width="4.5" stroke-linejoin="round"/>
+        <path d="M64 22 L296 22 L332 56 L296 90 L64 90 L28 56 Z" fill="none" stroke="rgba(255,235,140,.5)" stroke-width="1.5"/>
+        <circle cx="38" cy="56" r="5" fill="url(#goldD)"/>
+        <circle cx="322" cy="56" r="5" fill="url(#goldD)"/>
+        <text x="180" y="45" text-anchor="middle" font-family="Cinzel, serif" font-weight="800" font-size="16" letter-spacing="4" fill="url(#goldD)">GATES OF</text>
+        <text x="180" y="81" text-anchor="middle" font-family="Cinzel, serif" font-weight="900" font-size="40" letter-spacing="1.5" fill="url(#txtGoldD)" stroke="#381400" stroke-width="1.2" paint-order="stroke">OLYMPUS</text>
+      </g>
+    </svg>
     <div class="ol-zeus-wrap">
+      <div class="ol-zeus-aura"></div>
       <img class="ol-zeus" src="./assets/img/zeus.webp" alt="" width="500" height="667">
     </div>
-    <div class="ol-side-sub" data-i18n="side_sub"></div>
   </aside>
 </main>
 
@@ -74,7 +132,9 @@
   <div class="win-plaque">
     <div class="win-rays"></div>
     <button class="win-close" type="button" data-close data-i18n-aria="close">&times;</button>
-    <img class="win-gem" src="./assets/img/s07.webp" alt="" aria-hidden="true">
+    <div class="win-emblem">
+      <img src="./assets/img/s00.webp" alt="" aria-hidden="true">
+    </div>
     <div class="win-title" id="winTitle" data-i18n="win_title"></div>
     <div class="win-sub" data-i18n="win_sub"></div>
     <div class="win-ribbon">

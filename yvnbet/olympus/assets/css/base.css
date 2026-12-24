@@ -2,13 +2,13 @@
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body.ol-body{
   --font:"Noto Sans Armenian","Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --display:"Noto Serif Armenian","Playfair Display",Georgia,serif;
+  --display:"Noto Serif Armenian","Cinzel",Georgia,serif;
   min-height:100vh;min-height:100svh;overflow-x:hidden;
   display:flex;flex-direction:column;
-  font-family:var(--font);color:#fff;background:#0e0526;
+  font-family:var(--font);color:#fff;background:#12072c;
   -webkit-tap-highlight-color:transparent;
 }
-html[lang="ru"] body.ol-body{--display:"Playfair Display","Noto Serif Armenian",Georgia,serif}
+html[lang="ru"] body.ol-body{--display:"Cinzel","Noto Serif Armenian",Georgia,serif}
 img,svg,canvas{display:block}
 button{font:inherit;color:inherit}
 a{color:inherit}
@@ -18,31 +18,34 @@ body.is-locked .ol-stage,
 body.is-locked .legal,
 body.is-locked .sticky{visibility:hidden;opacity:0;pointer-events:none}
 
+/* Token Gate */
 .gate{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:24px;
-  background:radial-gradient(ellipse at 50% 30%,rgba(66,24,132,.88),rgba(10,4,26,.97))}
+  background:radial-gradient(ellipse at 50% 30%,rgba(68,24,132,.88),rgba(10,4,26,.97))}
 .gate[hidden]{display:none}
-.gate-card{width:min(380px,100%);padding:30px 24px;border-radius:22px;text-align:center;
-  background:linear-gradient(180deg,rgba(32,12,72,.94),rgba(14,5,34,.96));
-  border:1.5px solid rgba(255,215,90,.55);
-  box-shadow:0 24px 60px rgba(0,0,0,.65),0 0 40px rgba(100,190,255,.18)}
-.gate-icon{font-size:40px;line-height:1;margin-bottom:12px;filter:drop-shadow(0 0 12px rgba(90,210,255,.75))}
+.gate-card{width:min(380px,100%);padding:32px 24px;border-radius:22px;text-align:center;
+  background:linear-gradient(180deg,rgba(36,12,78,.95),rgba(14,5,34,.97));
+  border:2px solid rgba(255,215,90,.65);
+  box-shadow:0 24px 60px rgba(0,0,0,.68),0 0 42px rgba(90,195,255,.22)}
+.gate-bolt{width:46px;height:46px;margin:0 auto 12px;filter:drop-shadow(0 0 12px rgba(255,210,80,.75))}
 .gate-card h2{font:800 20px/1.25 var(--display);color:#ffe484;margin-bottom:8px}
-.gate-card p{font:500 13.5px/1.45 var(--font);color:rgba(255,255,255,.78)}
+.gate-card p{font:500 13.5px/1.45 var(--font);color:rgba(255,255,255,.8)}
 
+/* Sunlit Mount Olympus backdrop */
 .scene{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
 .scene>*{position:absolute}
-.ol-bg{inset:-2%;background:#1a0a3a url("../img/bg.webp") center 42%/cover no-repeat;animation:olZoom 28s ease-in-out infinite alternate}
+.ol-bg{inset:-2%;background:#1f0d3d url("../img/bg.webp") center 38%/cover no-repeat;animation:olZoom 30s ease-in-out infinite alternate}
 @keyframes olZoom{to{transform:scale(1.06)}}
-.ol-rays{left:50%;top:38%;width:240vmax;height:240vmax;margin:-120vmax 0 0 -120vmax;
-  background:repeating-conic-gradient(from 0deg,rgba(255,220,130,.08) 0 5deg,transparent 5deg 15deg);
-  -webkit-mask:radial-gradient(circle,#000 0 6%,transparent 40%);mask:radial-gradient(circle,#000 0 6%,transparent 40%);
-  animation:spin 90s linear infinite}
-.ol-vignette{inset:0;background:linear-gradient(180deg,rgba(14,5,38,.36),transparent 22%,transparent 68%,rgba(14,5,38,.66)),
-  radial-gradient(ellipse 95% 80% at 50% 50%,transparent 50%,rgba(12,4,30,.52) 100%)}
+.ol-rays{left:50%;top:32%;width:240vmax;height:240vmax;margin:-120vmax 0 0 -120vmax;
+  background:repeating-conic-gradient(from 0deg,rgba(255,230,150,.07) 0 4deg,transparent 4deg 14deg);
+  -webkit-mask:radial-gradient(circle,#000 0 5%,transparent 38%);mask:radial-gradient(circle,#000 0 5%,transparent 38%);
+  animation:spin 100s linear infinite}
+.ol-vignette{inset:0;background:
+  linear-gradient(180deg,rgba(18,7,44,.22) 0%,transparent 18%,transparent 72%,rgba(12,4,30,.72) 100%),
+  radial-gradient(ellipse 92% 78% at 50% 48%,transparent 52%,rgba(14,5,32,.46) 100%)}
 .ol-flash{inset:0;pointer-events:none;opacity:0;
-  background:radial-gradient(circle at 50% 45%,rgba(255,248,195,.9),rgba(90,210,255,.35) 40%,transparent 74%)}
+  background:radial-gradient(circle at 50% 45%,rgba(255,248,195,.92),rgba(90,210,255,.38) 40%,transparent 74%)}
 .ol-flash.hit{animation:flashHit .65s ease-out}
-@keyframes flashHit{0%{opacity:0}14%{opacity:.9}28%{opacity:.14}44%{opacity:.75}100%{opacity:0}}
+@keyframes flashHit{0%{opacity:0}14%{opacity:.9}28%{opacity:.14}44%{opacity:.78}100%{opacity:0}}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 #fx,#lightning,#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
@@ -50,93 +53,136 @@ body.is-locked .sticky{visibility:hidden;opacity:0;pointer-events:none}
 #lightning{z-index:88}
 #confetti{z-index:90}
 
-.top{position:relative;z-index:6;width:100%;max-width:1360px;margin:0 auto;padding:10px 14px 4px;
-  display:flex;align-items:center;justify-content:space-between;gap:12px}
-.ol-mini-logo{display:inline-flex;flex-direction:column;align-items:center;line-height:.92;
-  padding:5px 14px;border-radius:10px;
-  background:linear-gradient(180deg,rgba(82,22,135,.88),rgba(42,10,78,.92));
-  border:1.5px solid #ffd557;box-shadow:0 4px 16px rgba(0,0,0,.45),0 0 18px rgba(255,205,70,.28)}
-.ol-mini-logo span{font:800 9px/1 var(--font);letter-spacing:1.8px;color:#fff2b2}
-.ol-mini-logo strong{font:900 16px/1.05 "Playfair Display",Georgia,serif;letter-spacing:.8px;
-  background:linear-gradient(180deg,#fffbe0,#ffd23a 58%,#e08500);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* Top bar */
+.top{position:relative;z-index:6;width:100%;max-width:1380px;margin:0 auto;padding:10px 14px 0;
+  display:flex;align-items:center;justify-content:space-between}
+.top-spacer{width:1px}
+.lang{display:flex;padding:3px;border-radius:999px;background:rgba(16,6,42,.7);border:1.5px solid rgba(255,215,90,.48);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.lang button{border:0;background:none;cursor:pointer;padding:6px 11px;border-radius:999px;
+  font:800 11px/1 var(--font);letter-spacing:.5px;color:rgba(255,255,255,.78)}
+.lang button.on{background:linear-gradient(180deg,#ffe176,#dc8e00);color:#2d1400;box-shadow:0 2px 6px rgba(0,0,0,.35)}
 
-.lang{display:flex;padding:3px;border-radius:999px;background:rgba(14,5,38,.62);border:1px solid rgba(255,215,90,.35);
-  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.lang button{border:0;background:none;cursor:pointer;padding:6px 10px;border-radius:999px;
-  font:700 11.5px/1 var(--font);letter-spacing:.4px;color:rgba(255,255,255,.72)}
-.lang button.on{background:linear-gradient(180deg,#ffd85a,#d88900);color:#2b1500}
+/* Main Stage */
+.ol-stage{position:relative;z-index:3;flex:1 0 auto;width:100%;max-width:1380px;margin:0 auto;padding:0 10px 12px;
+  display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-content:center;gap:6px}
+.ol-left,.ol-side{display:none}
+.ol-board-col{width:100%;max-width:780px;display:flex;flex-direction:column;align-items:center;gap:0}
 
-.ol-stage{position:relative;z-index:3;flex:1 0 auto;width:100%;max-width:1360px;margin:0 auto;padding:4px 10px 14px;
-  display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-content:start;gap:12px}
-.ol-board-col{width:100%;max-width:780px;display:flex;flex-direction:column;align-items:center;gap:10px}
-.ol-side{display:none}
+/* Mobile Hero: Crest + Floating Zeus behind board top */
+.ol-mobile-hero{position:relative;width:100%;display:flex;flex-direction:column;align-items:center;margin-top:-18px;margin-bottom:-14px;z-index:2;pointer-events:none}
+.ol-zeus-mobile{width:132px;height:auto;margin-bottom:-36px;margin-left:auto;margin-right:10px;
+  filter:drop-shadow(0 0 18px rgba(70,210,255,.65)) drop-shadow(0 10px 18px rgba(0,0,0,.5));
+  animation:zeusFloat 4.5s ease-in-out infinite alternate}
+.ol-crest{height:auto;display:block;pointer-events:none}
+.ol-crest--mobile{width:min(280px,76vw);margin-right:auto;margin-left:8px;margin-top:-36px;position:relative;z-index:2}
 
-@media (min-width:980px){
-  .ol-mini-logo{visibility:hidden}
-  .ol-stage{grid-template-columns:minmax(0,1fr) 290px;align-items:center;justify-items:center;
-    column-gap:26px;padding:4px 28px 14px}
-  .ol-board-col{max-width:860px}
-  .ol-side{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;position:relative}
+/* Desktop 3-column layout matching Pragmatic Play Gates of Olympus */
+@media (min-width:1040px){
+  .ol-mobile-hero{display:none}
+  .ol-stage{
+    grid-template-columns:188px minmax(0,780px) 270px;
+    align-items:center;justify-content:center;column-gap:22px;padding:6px 24px 14px
+  }
+  .ol-left{display:flex;flex-direction:column;gap:14px;width:100%;align-items:stretch}
+  .ol-side{display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+  .ol-crest--desktop{width:288px;margin-left:-10px;margin-bottom:-18px;position:relative;z-index:3}
+  .ol-zeus-wrap{position:relative;width:300px;margin-left:-16px}
+  .ol-zeus-aura{position:absolute;inset:12% 14% 20%;border-radius:50%;
+    background:radial-gradient(circle,rgba(90,220,255,.42),rgba(130,65,255,.2) 55%,transparent 75%);
+    filter:blur(18px);animation:auraPulse 3.6s ease-in-out infinite alternate}
+  @keyframes auraPulse{from{opacity:.6;transform:scale(.95)}to{opacity:1;transform:scale(1.08)}}
+  .ol-zeus{position:relative;z-index:1;width:100%;height:auto;
+    filter:drop-shadow(0 0 26px rgba(80,210,255,.55)) drop-shadow(0 18px 28px rgba(0,0,0,.55));
+    animation:zeusFloat 4.6s ease-in-out infinite alternate}
 }
-
-/* Diamond purple & gold Gates of Olympus title logo (zero dark box!) */
-.ol-diamond-logo{
-  position:relative;z-index:2;text-align:center;
-  padding:14px 28px 12px;
-  background:linear-gradient(180deg,#7b2bc4 0%,#4a1282 100%);
-  clip-path:polygon(12% 0,88% 0,100% 50%,88% 100%,12% 100%,0 50%);
-  box-shadow:0 0 0 3px #ffd85a inset,0 14px 32px rgba(0,0,0,.55),0 0 34px rgba(255,210,80,.4);
-  filter:drop-shadow(0 0 10px rgba(255,205,70,.65));
+@media (min-width:1280px){
+  .ol-stage{grid-template-columns:202px minmax(0,860px) 300px;column-gap:28px}
+  .ol-crest--desktop{width:316px}
+  .ol-zeus-wrap{width:330px}
 }
-.ol-diamond-logo .ol-l1{display:block;font:900 13px/1 "Playfair Display",Georgia,serif;letter-spacing:2.5px;
-  background:linear-gradient(180deg,#fffbe0,#ffd23a 60%,#e08500);-webkit-background-clip:text;background-clip:text;color:transparent}
-.ol-diamond-logo .ol-l2{display:block;font:900 32px/1.04 "Playfair Display",Georgia,serif;letter-spacing:1px;
-  background:linear-gradient(180deg,#ffffff 0%,#fff2a6 32%,#ffc928 65%,#d87500 100%);
+@keyframes zeusFloat{from{transform:translateY(0)}to{transform:translateY(-12px)}}
+
+/* Left side ornate Greek bonus plaques */
+.side-plaque{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;
+  padding:14px 12px;border-radius:16px;
+  background:linear-gradient(180deg,rgba(78,24,132,.86) 0%,rgba(34,10,64,.92) 100%);
+  border:2.5px solid #f7cb48;
+  box-shadow:0 0 0 2px #422100,0 14px 28px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 20px rgba(0,0,0,.4)
+}
+.side-plaque--bonus{background:linear-gradient(180deg,#8d2cb8 0%,#491078 100%)}
+.side-plaque .sp-label{font:800 10.5px/1.1 var(--font);letter-spacing:1.4px;text-transform:uppercase;color:#fff0b2}
+.side-plaque .sp-value{font:900 38px/1 "Cinzel",Georgia,serif;
+  background:linear-gradient(180deg,#fff 0%,#fff2a6 38%,#ffca28 70%,#d67500 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 2px 0 #3f1800)}
+  filter:drop-shadow(0 2px 0 #3f1a00)}
+.side-plaque .sp-sub{font:700 10.5px/1.2 var(--font);color:rgba(255,255,255,.82);letter-spacing:.5px}
+.side-plaque--scatter img{width:74px;height:74px;object-fit:cover;border-radius:10px;
+  border:2px solid #ffd85a;box-shadow:0 0 14px rgba(80,210,255,.55)}
 
-.ol-zeus-wrap{position:relative;width:300px;margin-top:-12px}
-.ol-zeus{width:100%;height:auto;
-  filter:drop-shadow(0 0 28px rgba(80,210,255,.5)) drop-shadow(0 18px 26px rgba(0,0,0,.55));
-  animation:zeusFloat 4.8s ease-in-out infinite alternate}
-@keyframes zeusFloat{from{transform:translateY(0)}to{transform:translateY(-14px)}}
-
-.ol-side-sub{margin-top:-10px;padding:7px 14px;border-radius:999px;text-align:center;
-  font:800 12px/1.2 var(--font);letter-spacing:1px;text-transform:uppercase;color:#fff4c2;
-  background:rgba(28,8,62,.76);border:1.5px solid rgba(255,215,90,.65);
-  box-shadow:0 6px 18px rgba(0,0,0,.45)}
-
-.ol-controls{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
-.ol-spin-btn,.ol-cta-btn{
-  position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;
-  min-width:min(300px,84vw);padding:16px 34px;border:0;border-radius:999px;cursor:pointer;text-decoration:none;
-  font:900 clamp(17px,4.8vw,22px)/1 var(--font);letter-spacing:2px;text-transform:uppercase;color:#3a1d00;
-  background:linear-gradient(180deg,#fff7c4 0%,#ffd75a 40%,#f0a314 78%,#c97400 100%);
-  box-shadow:0 5px 0 #754100,0 12px 28px rgba(0,0,0,.5),0 0 32px rgba(255,205,70,.55),
-    inset 0 2px 0 rgba(255,255,255,.85);
-  text-shadow:0 1px 0 rgba(255,255,255,.5);
-  animation:btnPulse 1.8s ease-in-out infinite;transition:transform .12s,filter .2s}
-.ol-spin-btn::after,.ol-cta-btn::after{content:"";position:absolute;z-index:-1;top:-20%;bottom:-20%;left:-45%;width:32%;
-  transform:skewX(-22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent);
-  animation:btnShine 2.8s ease-in-out infinite}
-.ol-spin-btn:hover,.ol-cta-btn:hover{filter:brightness(1.07)}
-.ol-spin-btn:active,.ol-cta-btn:active{transform:translateY(4px);animation:none}
-.ol-spin-btn[disabled]{animation:none;cursor:default;filter:saturate(.45) brightness(.8)}
-.ol-spin-btn[disabled]::after{display:none}
-.ol-spin-btn svg{width:1.1em;height:1.1em}
-@keyframes btnPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
-@keyframes btnShine{0%,55%{left:-45%}85%,100%{left:125%}}
-
-.hint{padding:5px 14px;border-radius:999px;font:700 12px/1.3 var(--font);color:#fff;
-  background:rgba(16,5,40,.65);border:1px solid rgba(255,215,90,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+/* Sleek Pragmatic-style translucent bottom HUD */
+.ol-hud{
+  position:relative;z-index:4;width:100%;margin-top:8px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:8px 14px;border-radius:16px;
+  background:linear-gradient(180deg,rgba(24,8,52,.86),rgba(12,4,28,.92));
+  border:1.5px solid rgba(255,215,90,.48);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  box-shadow:0 12px 30px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.12)
+}
+.hud-info{display:flex;flex-direction:column;gap:3px;min-width:0}
+.hud-badge{font:800 clamp(11px,3vw,13px)/1.1 var(--font);letter-spacing:.8px;color:#fff3bf;text-transform:uppercase}
+.hud-badge b{color:#ffd85a}
+.hud-badge span{color:#6ee7ff;font-weight:900}
+.hint{font:600 clamp(11px,2.8vw,12.5px)/1.25 var(--font);color:rgba(255,255,255,.82)}
 .hint b{color:#ffd85a}
 
-.legal{position:relative;z-index:3;width:calc(100% - 28px);max-width:880px;margin:4px auto calc(12px + env(safe-area-inset-bottom));
-  padding:8px 14px;border-radius:12px;background:rgba(10,3,26,.58);border:1px solid rgba(255,255,255,.1);
+/* Round gold spin button (iconic Pragmatic Play style) */
+.ol-spin-round{
+  position:relative;flex-shrink:0;cursor:pointer;border:0;background:none;
+  display:inline-flex;align-items:center;gap:10px;
+  padding:6px 18px 6px 6px;border-radius:999px;
+  background:linear-gradient(180deg,#fff6c2 0%,#ffd247 42%,#ec9b0c 82%,#c16d00 100%);
+  color:#381900;
+  box-shadow:0 4px 0 #6d3a00,0 10px 24px rgba(0,0,0,.45),0 0 26px rgba(255,205,70,.55),inset 0 2px 0 rgba(255,255,255,.85);
+  animation:btnPulse 1.9s ease-in-out infinite;transition:transform .12s,filter .2s
+}
+.ol-spin-round .spin-ring{
+  width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(180deg,#4a1684,#240848);
+  border:2px solid #fff3b0;color:#ffe47a;
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.55)
+}
+.ol-spin-round svg{width:22px;height:22px}
+.ol-spin-round .spin-label{font:900 clamp(13px,3.6vw,16px)/1 var(--font);letter-spacing:1.2px;text-transform:uppercase}
+.ol-spin-round:hover{filter:brightness(1.07)}
+.ol-spin-round:active{transform:translateY(3px);animation:none}
+.ol-spin-round[disabled]{animation:none;cursor:default;filter:saturate(.4) brightness(.78)}
+
+/* Primary CTA button inside modal & sticky bar */
+.ol-cta-btn{
+  position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-width:min(300px,84vw);padding:16px 32px;border:0;border-radius:999px;cursor:pointer;text-decoration:none;
+  font:900 clamp(16px,4.5vw,21px)/1 var(--font);letter-spacing:1.8px;text-transform:uppercase;color:#3a1b00;
+  background:linear-gradient(180deg,#fff7c4 0%,#ffd75a 40%,#f0a314 78%,#c97400 100%);
+  box-shadow:0 5px 0 #754100,0 12px 28px rgba(0,0,0,.5),0 0 32px rgba(255,205,70,.55),inset 0 2px 0 rgba(255,255,255,.85);
+  text-shadow:0 1px 0 rgba(255,255,255,.5);
+  animation:btnPulse 1.8s ease-in-out infinite;transition:transform .12s,filter .2s}
+.ol-cta-btn::after{content:"";position:absolute;z-index:-1;top:-20%;bottom:-20%;left:-45%;width:32%;
+  transform:skewX(-22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent);
+  animation:btnShine 2.8s ease-in-out infinite}
+.ol-cta-btn:hover{filter:brightness(1.07)}
+.ol-cta-btn:active{transform:translateY(4px);animation:none}
+@keyframes btnPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes btnShine{0%,55%{left:-45%}85%,100%{left:125%}}
+
+.legal{position:relative;z-index:3;width:calc(100% - 24px);max-width:980px;margin:2px auto calc(12px + env(safe-area-inset-bottom));
+  padding:8px 14px;border-radius:12px;background:rgba(10,3,26,.6);border:1px solid rgba(255,255,255,.1);
   font:500 10px/1.4 var(--font);color:rgba(255,255,255,.72);text-align:center}
 
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:70;display:flex;justify-content:center;
-  padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,rgba(8,2,22,.82) 45%);
+  padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,rgba(8,2,22,.86) 45%);
   transform:translateY(115%);transition:transform .45s cubic-bezier(.2,1.2,.4,1)}
 .sticky.on{transform:none}
 .sticky .ol-cta-btn{flex:1;max-width:440px;min-width:0;padding:15px 18px;font-size:clamp(16px,4.5vw,19px)}

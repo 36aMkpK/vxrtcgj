@@ -1,22 +1,21 @@
-/* Classic carved-gold & deep blue Greek "CONGRATULATIONS" plaque matching demo video */
-.lp-win{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:34px 16px 16px;overflow-y:auto;
-  background:rgba(8,3,24,.72);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
+/* Carved-gold & deep royal-blue Greek win plaque */
+.lp-win{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:44px 16px 16px;overflow-y:auto;
+  background:rgba(10,4,28,.74);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
   opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
 .lp-win.show{opacity:1;visibility:visible}
 
 .win-plaque{
-  position:relative;width:min(450px,100%);padding:34px 24px 24px;border-radius:18px;text-align:center;
+  position:relative;width:min(440px,100%);padding:44px 24px 24px;border-radius:20px;text-align:center;
   background:
-    repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 18px),
-    repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 1px,transparent 1px 28px),
-    radial-gradient(120% 90% at 50% 0%,#284d96 0%,#122554 55%,#091330 100%);
-  border:4px solid #f7ca44;
+    radial-gradient(120% 85% at 50% 0%,#2d56ab 0%,#13285b 56%,#091330 100%);
+  border:4px solid #f7cb48;
   box-shadow:
-    0 0 0 4px #4f2c00,
-    0 0 65px rgba(80,200,255,.45),
-    0 28px 80px rgba(0,0,0,.7),
-    inset 0 0 28px rgba(0,0,0,.55);
-  transform:translateY(26px) scale(.8);transition:transform .58s cubic-bezier(.2,1.5,.35,1)}
+    0 0 0 4px #492800,
+    0 0 70px rgba(85,205,255,.45),
+    0 28px 80px rgba(0,0,0,.72),
+    inset 0 0 0 2px rgba(255,235,150,.32),
+    inset 0 0 30px rgba(0,0,0,.55);
+  transform:translateY(26px) scale(.8);transition:transform .56s cubic-bezier(.2,1.5,.35,1)}
 .lp-win.show .win-plaque{transform:none}
 .win-plaque>*{position:relative;z-index:1}
 
@@ -26,11 +25,17 @@
   -webkit-mask:radial-gradient(circle,#000 0 20%,transparent 58%);mask:radial-gradient(circle,#000 0 20%,transparent 58%);
   animation:spin 16s linear infinite}
 
-.win-close{position:absolute;z-index:3;top:10px;right:10px;width:32px;height:32px;border:1px solid rgba(255,215,90,.45);
-  border-radius:50%;cursor:pointer;background:rgba(0,0,0,.35);color:#fff;font:400 20px/30px var(--font)}
+.win-close{position:absolute;z-index:3;top:10px;right:10px;width:32px;height:32px;border:1px solid rgba(255,215,90,.5);
+  border-radius:50%;cursor:pointer;background:rgba(0,0,0,.38);color:#fff;font:400 20px/30px var(--font)}
 
-.win-gem{width:68px;height:68px;margin:-66px auto 6px;object-fit:contain;
-  filter:drop-shadow(0 6px 14px rgba(0,0,0,.6)) drop-shadow(0 0 18px rgba(90,255,160,.65))}
+.win-emblem{
+  width:84px;height:84px;margin:-84px auto 10px;border-radius:50%;padding:8px;
+  display:grid;place-items:center;
+  background:radial-gradient(circle,#5a1d96 0%,#28094a 75%);
+  border:3px solid #ffd962;
+  box-shadow:0 0 0 3px #4b2900,0 0 28px rgba(255,210,70,.75),0 10px 22px rgba(0,0,0,.6)
+}
+.win-emblem img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 6px rgba(0,0,0,.55))}
 
 .win-title{
   font:900 clamp(22px,6.4vw,30px)/1.08 var(--display);text-transform:uppercase;letter-spacing:.6px;
@@ -38,16 +43,16 @@
   -webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 3px 0 #3f1d00)}
 
-.win-sub{margin-top:6px;font:800 12px/1.3 var(--font);letter-spacing:2px;text-transform:uppercase;color:#d6e8ff}
+.win-sub{margin-top:6px;font:800 12px/1.3 var(--font);letter-spacing:1.8px;text-transform:uppercase;color:#d6e8ff}
 
 .win-ribbon{
   display:flex;align-items:baseline;justify-content:center;gap:10px;flex-wrap:wrap;
-  margin:12px auto 0;padding:12px 18px;border-radius:12px;
+  margin:14px auto 0;padding:12px 18px;border-radius:14px;
   background:linear-gradient(180deg,#1a48a8,#0f2a68);
   border:2px solid #f7ca44;
   box-shadow:inset 0 2px 12px rgba(0,0,0,.45),0 6px 18px rgba(0,0,0,.45);
 }
-.win-ribbon b{font:900 clamp(44px,13vw,66px)/1 var(--font);letter-spacing:-1px;
+.win-ribbon b{font:900 clamp(44px,13vw,64px)/1 var(--font);letter-spacing:-1px;
   background:linear-gradient(180deg,#fff 0%,#fff2a6 34%,#ffd23a 66%,#ea8200 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 3px 0 #3b1900)}
