@@ -1,0 +1,43 @@
+body.lp-olympus{
+  --bg0:#0b0422;
+  --card-bg:radial-gradient(120% 80% at 50% 0%,#4e1db5 0%,#1c1366 52%,#0c0528 100%);
+  --card-glow:rgba(80,210,255,.48);
+  --rays:rgba(120,225,255,.18);
+}
+
+.ol-bg{inset:-2%;background:#120636 url("../img/bg.webp") center 42%/cover no-repeat;animation:olZoom 28s ease-in-out infinite alternate}
+@keyframes olZoom{to{transform:scale(1.06)}}
+
+.ol-rays{left:50%;top:40%;width:240vmax;height:240vmax;margin:-120vmax 0 0 -120vmax;
+  background:repeating-conic-gradient(from 0deg,rgba(120,220,255,.09) 0 5deg,transparent 5deg 15deg);
+  -webkit-mask:radial-gradient(circle,#000 0 6%,transparent 38%);mask:radial-gradient(circle,#000 0 6%,transparent 38%);
+  animation:spin 90s linear infinite}
+
+.ol-vignette{inset:0;background:linear-gradient(180deg,rgba(9,4,28,.58),transparent 24%,transparent 64%,rgba(9,4,28,.78)),
+  radial-gradient(ellipse 95% 80% at 50% 50%,transparent 46%,rgba(9,4,28,.72) 100%)}
+
+@media (min-width:900px){
+  .ol-rays{left:30%;top:50%}
+  .ol-vignette{background:linear-gradient(90deg,transparent 30%,rgba(9,4,28,.56) 56%,rgba(9,4,28,.8) 100%),
+    linear-gradient(180deg,rgba(9,4,28,.45),transparent 24%,transparent 70%,rgba(9,4,28,.65))}
+}
+
+.ol-topper{width:min(300px,76vw);height:auto;
+  border-radius:18px;
+  mix-blend-mode:screen;
+  -webkit-mask:radial-gradient(ellipse 68% 72% at 50% 50%,#000 54%,transparent 98%);
+  mask:radial-gradient(ellipse 68% 72% at 50% 50%,#000 54%,transparent 98%);
+  filter:drop-shadow(0 10px 26px rgba(80,190,255,.32));
+  margin:-6px 0 -12px}
+@media (min-width:900px){.ol-topper{width:min(420px,30vw);margin:0 0 -8px -20px}}
+
+.ol-win-icon{border-radius:20px;box-shadow:0 0 0 3px #ffd75a,0 0 26px rgba(90,220,255,.65),0 10px 24px rgba(0,0,0,.55)}
+
+.s00{background-image:url("../img/s00.webp")}
+.s01{background-image:url("../img/s01.webp")}
+.s02{background-image:url("../img/s02.webp")}
+.s03{background-image:url("../img/s03.webp")}
+.s04{background-image:url("../img/s04.webp")}
+.s05{background-image:url("../img/s05.webp")}
+.s06{background-image:url("../img/s06.webp")}
+.s07{background-image:url("../img/s07.webp")}
