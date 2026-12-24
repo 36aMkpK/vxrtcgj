@@ -1,14 +1,144 @@
 <!doctype html>
-<html lang="ru">
+<html lang="hy">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#1D052C" />
-    <title>YVNBet</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#1B0628" />
+    <title>20 Super Hot — Բոնուս</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Noto+Sans+Armenian:wght@500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./assets/css/tokens.css" />
+    <link rel="stylesheet" href="./assets/css/base.css" />
+    <link rel="stylesheet" href="./assets/css/layout.css" />
+    <link rel="stylesheet" href="./assets/css/slot.css" />
+    <link rel="stylesheet" href="./assets/css/modal.css" />
+    <link rel="stylesheet" href="./assets/css/responsive.css" />
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <div class="bg-stage" aria-hidden="true">
+      <div class="bg-glow bg-glow-left"></div>
+      <div class="bg-glow bg-glow-right"></div>
+      <div class="bg-glow bg-glow-center"></div>
+      <div class="floating-fruits" id="floatingFruits"></div>
+    </div>
+
+    <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+    <div class="page-shell">
+      <header class="top-bar">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn is-active" data-lang="hy">ՀԱՅ</button>
+          <button type="button" class="lang-btn" data-lang="ru">РУС</button>
+        </div>
+      </header>
+
+      <main class="hero">
+        <section class="slot-column" aria-label="Slot machine">
+          <div class="slot-perspective">
+            <div class="slot-cabinet" id="slotCabinet">
+              <div class="slot-bulb-strip slot-bulb-top" aria-hidden="true"></div>
+              <div class="slot-header-banner">
+                <span id="slotBannerText">ՍՈՒՊԵՐ ԹԵԺ ՍՊԻՆ</span>
+              </div>
+
+              <div class="slot-screen">
+                <div class="win-line" id="winLine" aria-hidden="true"></div>
+                <div class="win-badge" id="winBadge" aria-hidden="true">
+                  <span class="win-badge-num">7</span>
+                  <span class="win-badge-x">×3</span>
+                </div>
+
+                <div class="reels-grid" id="reelsGrid">
+                  <div class="reel-viewport"><div class="reel-strip" data-reel="0"></div></div>
+                  <div class="reel-viewport"><div class="reel-strip" data-reel="1"></div></div>
+                  <div class="reel-viewport"><div class="reel-strip" data-reel="2"></div></div>
+                </div>
+              </div>
+
+              <div class="slot-bulb-strip slot-bulb-bottom" aria-hidden="true"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="promo-column">
+          <div class="brand-lockup">
+            <div class="brand-art" id="brandArt" aria-hidden="true"></div>
+            <div class="brand-title">20 SUPER HOT</div>
+          </div>
+
+          <h1 class="hero-title" id="heroTitle">
+            <span>ՀԱՎԱՔԻ՛Ր 3 ՅՈԹ</span>
+            <span class="hero-title-sub">ՈՒ ՍՏԱՑԻ՛Ր ԲՈՆՈՒՍԸ</span>
+          </h1>
+
+          <div class="action-box">
+            <button type="button" class="spin-btn" id="spinBtn">
+              <span class="spin-btn-sheen" aria-hidden="true"></span>
+              <span class="spin-icon" aria-hidden="true">↻</span>
+              <span id="spinBtnText">ՊՏՏԵԼ</span>
+            </button>
+            <p class="spins-left" id="spinsLeftText">
+              Քեզ հասանելի է <strong>1</strong> անվճար պտույտ
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="legal-bar">
+        <p id="disclaimerText">
+          Նախազգուշացում. խաղին մասնակցելով՝ կարող եք կրել նյութական վնասներ։ Ոչ սթափ կամ
+          հոգեճնշող վիճակում խաղալն անթույլատրելի է։ Քսանմեկ տարին չլրացած ֆիզիկական անձանց
+          ինտերնետ շահումով խաղերին մասնակցելն արգելվում է։
+        </p>
+      </footer>
+    </div>
+
+    <div class="sticky-cta" id="stickyCta">
+      <button type="button" class="gold-cta-btn sticky-cta-btn" data-bonus-action>
+        <span class="spin-btn-sheen" aria-hidden="true"></span>
+        <span data-i18n="claimCta">ՍՏԱՆԱԼ ԲՈՆՈՒՍԸ</span>
+      </button>
+    </div>
+
+    <div class="bonus-modal-backdrop" id="bonusModal" hidden>
+      <div class="sunburst" aria-hidden="true"></div>
+      <div class="bonus-modal" role="dialog" aria-modal="true" aria-labelledby="modalHeadline">
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close">×</button>
+
+        <div class="modal-badge-icon" id="modalBadgeIcon" aria-hidden="true"></div>
+
+        <h2 class="modal-headline" id="modalHeadline">ՇՆՈՐՀԱՎՈՐՈՒՄ ԵՆՔ</h2>
+        <p class="modal-sub" id="modalSub">ՔՈ ԲՈՆՈՒՍԸ</p>
+
+        <div class="modal-reward">
+          <span class="modal-reward-num">100</span>
+          <span class="modal-reward-label" id="modalRewardLabel">ՖՐԻՍՊԻՆ</span>
+        </div>
+
+        <div class="modal-pill" id="modalExtraText">
+          +100% բոնուս առաջին դեպոզիտի համար
+        </div>
+
+        <button type="button" class="gold-cta-btn modal-cta-btn" data-bonus-action>
+          <span class="spin-btn-sheen" aria-hidden="true"></span>
+          <span data-i18n="claimCta">ՍՏԱՆԱԼ ԲՈՆՈՒՍԸ</span>
+        </button>
+
+        <div class="modal-steps">
+          <div class="modal-step"><span>1</span><em id="step1Text">Գրանցում</em></div>
+          <div class="modal-step"><span>2</span><em id="step2Text">Բոնուս</em></div>
+          <div class="modal-step"><span>3</span><em id="step3Text">Խաղ</em></div>
+        </div>
+
+        <p class="modal-terms" id="modalTerms">Բոնուսների պայմանները՝ կայքում։</p>
+      </div>
+    </div>
+
+    <script type="module" src="./assets/js/app.js"></script>
   </body>
 </html>

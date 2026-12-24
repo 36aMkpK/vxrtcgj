@@ -1,0 +1,124 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--bg-deep);
+  color: var(--text-main);
+  font-family: var(--font-main);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+body {
+  position: relative;
+  min-height: 100svh;
+  background:
+    radial-gradient(1200px 640px at 72% 40%, rgba(164, 34, 92, 0.34), transparent 64%),
+    radial-gradient(900px 560px at 26% 52%, rgba(124, 24, 138, 0.38), transparent 66%),
+    radial-gradient(760px 360px at 50% 0%, rgba(255, 198, 66, 0.16), transparent 65%),
+    linear-gradient(160deg, #12031c 0%, #270631 46%, #180420 100%);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+
+.bg-stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(85px);
+  opacity: 0.48;
+  animation: glowDrift 14s ease-in-out infinite alternate;
+}
+
+.bg-glow-left {
+  width: 440px;
+  height: 440px;
+  left: -120px;
+  top: 20%;
+  background: rgba(162, 24, 165, 0.55);
+}
+
+.bg-glow-right {
+  width: 480px;
+  height: 480px;
+  right: -130px;
+  bottom: 10%;
+  background: rgba(244, 128, 26, 0.35);
+  animation-delay: -5s;
+}
+
+.bg-glow-center {
+  width: 520px;
+  height: 260px;
+  left: 50%;
+  top: -80px;
+  transform: translateX(-50%);
+  background: rgba(255, 210, 74, 0.25);
+}
+
+@keyframes glowDrift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(24px, -22px, 0) scale(1.1);
+  }
+}
+
+.floating-fruits {
+  position: absolute;
+  inset: 0;
+}
+
+.float-item {
+  position: absolute;
+  opacity: 0.22;
+  filter: blur(1.4px) drop-shadow(0 12px 24px rgba(0, 0, 0, 0.55));
+  animation: floatFruit var(--dur, 12s) ease-in-out infinite alternate;
+  animation-delay: var(--delay, 0s);
+  transform-style: preserve-3d;
+}
+
+.float-item svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@keyframes floatFruit {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(var(--rot-a, -8deg)) scale(1);
+  }
+  100% {
+    transform: translate3d(var(--dx, 14px), var(--dy, -24px), 0) rotate(var(--rot-b, 10deg)) scale(1.06);
+  }
+}
+
+#confettiCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 60;
+}

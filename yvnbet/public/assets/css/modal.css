@@ -1,0 +1,219 @@
+.bonus-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(14, 3, 24, 0.8);
+  backdrop-filter: blur(8px);
+  animation: fadeInBackdrop 0.28s ease;
+}
+
+.bonus-modal-backdrop[hidden] {
+  display: none;
+}
+
+@keyframes fadeInBackdrop {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.sunburst {
+  position: absolute;
+  width: min(120vmax, 1100px);
+  height: min(120vmax, 1100px);
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(255, 208, 62, 0.16) 0deg 9deg,
+    transparent 9deg 20deg
+  );
+  mask-image: radial-gradient(circle, #000 18%, transparent 68%);
+  -webkit-mask-image: radial-gradient(circle, #000 18%, transparent 68%);
+  animation: raysSpin 26s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes raysSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.bonus-modal {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 440px;
+  padding: 46px 26px 24px;
+  border-radius: 28px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 198, 52, 0.28), transparent 55%),
+    linear-gradient(180deg, #4f125a 0%, #2b0637 52%, #1d0426 100%);
+  border: 2.5px solid rgba(255, 220, 102, 0.82);
+  box-shadow:
+    0 32px 80px rgba(0, 0, 0, 0.82),
+    0 0 55px rgba(255, 196, 48, 0.34),
+    inset 0 2px 0 rgba(255, 255, 255, 0.25);
+  animation: modalPop 0.42s cubic-bezier(0.2, 1.38, 0.45, 1);
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.76) translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 24px;
+  line-height: 1;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.14);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+
+.modal-close:hover {
+  background: rgba(255, 255, 255, 0.26);
+  transform: scale(1.08);
+}
+
+.modal-badge-icon {
+  position: absolute;
+  top: -42px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 82px;
+  height: 82px;
+  padding: 10px;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #4b0d4c 0%, #1c0324 100%);
+  border: 2.5px solid #ffe072;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.65), 0 0 24px rgba(255, 200, 48, 0.48);
+}
+
+.modal-badge-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.modal-headline {
+  margin: 0;
+  font-size: clamp(22px, 5vw, 27px);
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  color: #ffffff;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.modal-sub {
+  margin: 6px 0 8px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #ffe38f;
+}
+
+.modal-reward {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 10px;
+  margin: 4px 0 12px;
+}
+
+.modal-reward-num {
+  font-size: clamp(54px, 12vw, 72px);
+  line-height: 1;
+  font-weight: 900;
+  background: linear-gradient(180deg, #fff9c7 0%, #ffd54a 48%, #e28f07 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.65));
+}
+
+.modal-reward-label {
+  font-size: clamp(22px, 5vw, 30px);
+  font-weight: 900;
+  color: #fff2b2;
+  letter-spacing: 0.03em;
+}
+
+.modal-pill {
+  margin: 0 auto 20px;
+  padding: 10px 14px;
+  max-width: 340px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffecc2;
+  background: rgba(16, 3, 24, 0.55);
+  border: 1.5px dashed rgba(255, 212, 92, 0.68);
+}
+
+.modal-cta-btn {
+  padding: 17px 22px;
+  font-size: 19px;
+}
+
+.modal-steps {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.modal-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: rgba(255, 245, 224, 0.88);
+}
+
+.modal-step span {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ffe274 0%, #df9509 100%);
+  color: #24071d;
+  font-size: 11px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-step em {
+  font-style: normal;
+}
+
+.modal-terms {
+  margin: 12px 0 0;
+  font-size: 11px;
+  color: rgba(255, 232, 240, 0.55);
+}

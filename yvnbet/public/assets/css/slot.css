@@ -1,0 +1,211 @@
+.slot-column {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.slot-perspective {
+  width: 100%;
+  max-width: 490px;
+  perspective: 1100px;
+}
+
+.slot-cabinet {
+  position: relative;
+  border-radius: var(--radius-lg);
+  padding: 16px 16px 18px;
+  background:
+    linear-gradient(145deg, #ffe79a 0%, #c88410 16%, #4e1746 30%, #27082e 55%, #b5730b 86%, #fff1ab 100%);
+  box-shadow: var(--shadow-cabinet);
+  transform: rotateY(4deg) rotateX(2deg);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.slot-cabinet:hover {
+  transform: rotateY(1.5deg) rotateX(1deg);
+}
+
+.slot-cabinet.is-win {
+  box-shadow:
+    0 34px 70px rgba(0, 0, 0, 0.72),
+    0 0 0 3px #fff19c,
+    0 0 70px rgba(255, 206, 52, 0.65);
+}
+
+.slot-bulb-strip {
+  height: 10px;
+  margin: 0 18px;
+  border-radius: 99px;
+  background-image: radial-gradient(circle, #fff8be 0 3px, #f7b51c 3.5px, transparent 4.5px);
+  background-size: 28px 10px;
+  background-position: center;
+  animation: bulbPulse 1.1s steps(2, end) infinite;
+}
+
+.slot-bulb-top {
+  margin-bottom: 10px;
+}
+
+.slot-bulb-bottom {
+  margin-top: 10px;
+  animation-delay: 0.55s;
+}
+
+@keyframes bulbPulse {
+  0%,
+  100% {
+    filter: brightness(1.18) drop-shadow(0 0 8px rgba(255, 224, 96, 0.9));
+  }
+  50% {
+    filter: brightness(0.72) drop-shadow(0 0 2px rgba(255, 190, 50, 0.35));
+  }
+}
+
+.slot-header-banner {
+  margin: 0 auto 12px;
+  max-width: 82%;
+  padding: 8px 16px;
+  text-align: center;
+  border-radius: 12px;
+  font-size: clamp(12px, 1.35vw, 15px);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: #ffe99e;
+  background: linear-gradient(180deg, #6b1a5d 0%, #370833 100%);
+  border: 1.5px solid rgba(255, 214, 98, 0.65);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 6px 14px rgba(0, 0, 0, 0.45);
+}
+
+.slot-screen {
+  position: relative;
+  border-radius: var(--radius-md);
+  padding: 10px;
+  background: linear-gradient(180deg, #160319 0%, #2c072f 50%, #160319 100%);
+  border: 2px solid rgba(255, 218, 108, 0.58);
+  box-shadow: inset 0 14px 28px rgba(0, 0, 0, 0.85), inset 0 -14px 28px rgba(0, 0, 0, 0.85);
+  overflow: hidden;
+}
+
+.reels-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.reel-viewport {
+  position: relative;
+  height: var(--reel-h, 336px);
+  overflow: hidden;
+  border-radius: 12px;
+  background: linear-gradient(
+    180deg,
+    #1d0521 0%,
+    #350b3a 22%,
+    #450f46 50%,
+    #350b3a 78%,
+    #1d0521 100%
+  );
+  box-shadow:
+    inset 0 18px 24px rgba(0, 0, 0, 0.68),
+    inset 0 -18px 24px rgba(0, 0, 0, 0.68),
+    inset 0 0 0 1px rgba(255, 215, 105, 0.26);
+}
+
+.reel-strip {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+}
+
+.reel-cell {
+  height: var(--cell-h, 112px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  flex-shrink: 0;
+}
+
+.reel-cell svg {
+  width: 88%;
+  height: 88%;
+  display: block;
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.58));
+  transition: transform 0.28s ease, filter 0.28s ease;
+}
+
+.reel-viewport.is-spinning .reel-strip {
+  filter: blur(1.4px);
+}
+
+.reel-cell.is-winner svg {
+  animation: symbolWinPop 0.65s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 16px rgba(255, 215, 64, 0.95)) drop-shadow(0 6px 12px rgba(0, 0, 0, 0.5));
+}
+
+@keyframes symbolWinPop {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.1);
+  }
+}
+
+.win-line {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: 50%;
+  height: calc(var(--cell-h, 112px) - 2px);
+  transform: translateY(-50%);
+  border-radius: 12px;
+  border: 2.5px solid rgba(255, 224, 92, 0);
+  background: rgba(255, 200, 45, 0);
+  pointer-events: none;
+  z-index: 4;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.win-line.is-active {
+  border-color: #ffe36b;
+  background: rgba(255, 202, 48, 0.12);
+  box-shadow: 0 0 26px rgba(255, 208, 60, 0.72), inset 0 0 18px rgba(255, 220, 90, 0.35);
+}
+
+.win-badge {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%) scale(0.4);
+  opacity: 0;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 14px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(180deg, #ff3952 0%, #9b0520 100%);
+  border: 2px solid #ffe47d;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.68), 0 0 22px rgba(255, 204, 60, 0.65);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.38s cubic-bezier(0.22, 1.4, 0.45, 1);
+}
+
+.win-badge.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+
+.win-badge-num {
+  font-size: 20px;
+  font-weight: 900;
+  color: #fff4b8;
+}
+
+.win-badge-x {
+  font-size: 16px;
+  font-weight: 900;
+  color: #ffffff;
+}
