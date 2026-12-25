@@ -29,6 +29,9 @@ jobs:
           [ -d yvnbet/olympus ] && cp -r yvnbet/olympus yvnbet/dist/olympus || true
           [ -d yvnbet/box ] && cp -r yvnbet/box yvnbet/dist/box || true
           [ -f yvnbet/public/favicon.svg ] && cp yvnbet/public/favicon.svg yvnbet/dist/favicon.svg || true
+          [ -f yvnbet/public/robots.txt ] && cp yvnbet/public/robots.txt yvnbet/dist/robots.txt || true
+          [ -f yvnbet/public/sitemap.xml ] && cp yvnbet/public/sitemap.xml yvnbet/dist/sitemap.xml || true
+          [ -f yvnbet/public/site.webmanifest ] && cp yvnbet/public/site.webmanifest yvnbet/dist/site.webmanifest || true
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

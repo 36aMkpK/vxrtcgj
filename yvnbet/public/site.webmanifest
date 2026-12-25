@@ -1,0 +1,17 @@
+{
+  "name": "YVNBET · Ամանորյա Բոնուսներ 2027",
+  "short_name": "YVNBET",
+  "description": "YVNBET — ամանորյա հատուկ ակցիաներ, բոնուս բոքսեր և նվերներ 2027 թվականի առթիվ։",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#05060f",
+  "theme_color": "#070916",
+  "lang": "hy",
+  "icons": [
+    {
+      "src": "/assets/img/ny_loader.webp",
+      "sizes": "520x520",
+      "type": "image/webp"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /bonus/
+Disallow: /olympus/
+Disallow: /box/
+
+Sitemap: https://yvnbet.com/sitemap.xml
