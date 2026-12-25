@@ -25,13 +25,12 @@ jobs:
           cp yvnbet/index.html yvnbet/dist/index.html
           cp yvnbet/index.html yvnbet/dist/404.html
           [ -d yvnbet/public/assets ] && cp -r yvnbet/public/assets yvnbet/dist/assets || true
-          [ -d yvnbet/bonus/start ] && mkdir -p yvnbet/dist/bonus && cp -r yvnbet/bonus/start yvnbet/dist/bonus/start || true
+          if [ -d yvnbet/bonus/start ]; then mkdir -p yvnbet/dist/bonus && cp -r yvnbet/bonus/start yvnbet/dist/bonus/start; fi
           [ -d yvnbet/olympus ] && cp -r yvnbet/olympus yvnbet/dist/olympus || true
           [ -d yvnbet/box ] && cp -r yvnbet/box yvnbet/dist/box || true
-          [ -f yvnbet/public/favicon.svg ] && cp yvnbet/public/favicon.svg yvnbet/dist/favicon.svg || true
-          [ -f yvnbet/public/robots.txt ] && cp yvnbet/public/robots.txt yvnbet/dist/robots.txt || true
-          [ -f yvnbet/public/sitemap.xml ] && cp yvnbet/public/sitemap.xml yvnbet/dist/sitemap.xml || true
-          [ -f yvnbet/public/site.webmanifest ] && cp yvnbet/public/site.webmanifest yvnbet/dist/site.webmanifest || true
+          for f in robots.txt sitemap.xml site.webmanifest favicon.svg favicon.ico favicon-16x16.png favicon-32x32.png favicon-48x48.png apple-touch-icon.png icon-192.png icon-512.png; do
+            [ -f "yvnbet/public/$f" ] && cp "yvnbet/public/$f" "yvnbet/dist/$f" || true
+          done
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

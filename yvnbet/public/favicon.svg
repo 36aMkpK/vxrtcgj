@@ -1,1 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="14" fill="#21132e"/><path d="m12 12 12 16 12-16M24 28v10" stroke="#e3c784" stroke-width="5" fill="none"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="goldRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff6c0"/><stop offset="22%" stop-color="#f8cc58"/>
+      <stop offset="48%" stop-color="#c48012"/><stop offset="75%" stop-color="#fcd666"/>
+      <stop offset="100%" stop-color="#7c4806"/>
+    </linearGradient>
+    <linearGradient id="goldBevel" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#784406"/><stop offset="32%" stop-color="#e2aa2c"/>
+      <stop offset="66%" stop-color="#fff2b0"/><stop offset="100%" stop-color="#985c0a"/>
+    </linearGradient>
+    <radialGradient id="coreBg" cx="40%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#2c3a70"/><stop offset="40%" stop-color="#121936"/>
+      <stop offset="80%" stop-color="#080b18"/><stop offset="100%" stop-color="#03050c"/>
+    </radialGradient>
+    <linearGradient id="goldText" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fffce0"/><stop offset="36%" stop-color="#ffe076"/>
+      <stop offset="68%" stop-color="#e09c1e"/><stop offset="100%" stop-color="#945606"/>
+    </linearGradient>
+  </defs>
+  <circle cx="256" cy="256" r="246" fill="#5c3203"/>
+  <circle cx="256" cy="256" r="242" fill="url(#goldRim)"/>
+  <g><polygon points="454.7,233.4 496.4,228.6 496.4,283.4 454.7,278.6" fill="#fff8d6" opacity="0.94"/><polygon points="439.4,335.7 477.9,352.5 450.5,399.9 416.8,375.0" fill="#fff8d6" opacity="0.94"/><polygon points="375.0,416.8 399.9,450.5 352.5,477.9 335.7,439.4" fill="#fff8d6" opacity="0.94"/><polygon points="278.6,454.7 283.4,496.4 228.6,496.4 233.4,454.7" fill="#fff8d6" opacity="0.94"/><polygon points="176.3,439.4 159.5,477.9 112.1,450.5 137.0,416.8" fill="#fff8d6" opacity="0.94"/><polygon points="95.2,375.0 61.5,399.9 34.1,352.5 72.6,335.7" fill="#fff8d6" opacity="0.94"/><polygon points="57.3,278.6 15.6,283.4 15.6,228.6 57.3,233.4" fill="#fff8d6" opacity="0.94"/><polygon points="72.6,176.3 34.1,159.5 61.5,112.1 95.2,137.0" fill="#fff8d6" opacity="0.94"/><polygon points="137.0,95.2 112.1,61.5 159.5,34.1 176.3,72.6" fill="#fff8d6" opacity="0.94"/><polygon points="233.4,57.3 228.6,15.6 283.4,15.6 278.6,57.3" fill="#fff8d6" opacity="0.94"/><polygon points="335.7,72.6 352.5,34.1 399.9,61.5 375.0,95.2" fill="#fff8d6" opacity="0.94"/><polygon points="416.8,137.0 450.5,112.1 477.9,159.5 439.4,176.3" fill="#fff8d6" opacity="0.94"/></g>
+  <circle cx="256" cy="256" r="206" fill="#4e2c04"/>
+  <circle cx="256" cy="256" r="201" fill="url(#goldBevel)"/>
+  <g><circle cx="450.0" cy="256.0" r="3.2" fill="#fff0aa" opacity="0.82"/><circle cx="443.4" cy="306.2" r="3.2" fill="#fff0aa" opacity="0.82"/><circle cx="424.0" cy="353.0" r="3.2" fill="#fff0aa" opacity="0.82"/><circle cx="393.2" cy="393.2" r="3.2" fill="#fff0aa" opacity="0.82"/><circle cx="353.0" cy="424.0" r="3.2" fill="#fff0aa" opacity="0.82"/><circle cx="306.2" cy="443.4" r="3.2" fill="#fff0aa" opacity="0.82"/><circle cx="256.0" cy="450.0" r="3.2" fill="#fff0aa" opacity="0.82"/><circle cx="205.8" cy="443.4" r="3.2" fill="#fff0aa" opacity="0.82"/><circle cx="159.0" cy="424.0" r="3.2" fill="#fff0aa" opacity="0.82"/><circle cx="118.8" cy="393.2" r="3.2" fill="#fff0aa" opacity="0.82"/><circle cx="88.0" cy="353.0" r="3.2" fill="#fff0aa" opacity="0.82"/><circle cx="68.6" cy="306.2" r="3.2" fill="#fff0aa" opacity="0.82"/><circle cx="62.0" cy="256.0" r="3.2" fill="#fff0aa" opacity="0.82"/><circle cx="68.6" cy="205.8" r="3.2" fill="#fff0aa" opacity="0.82"/><circle cx="88.0" cy="159.0" r="3.2" fill="#fff0aa" opacity="0.82"/><circle cx="118.8" cy="118.8" r="3.2" fill="#fff0aa" opacity="0.82"/><circle cx="159.0" cy="88.0" r="3.2" fill="#fff0aa" opacity="0.82"/><circle cx="205.8" cy="68.6" r="3.2" fill="#fff0aa" opacity="0.82"/><circle cx="256.0" cy="62.0" r="3.2" fill="#fff0aa" opacity="0.82"/><circle cx="306.2" cy="68.6" r="3.2" fill="#fff0aa" opacity="0.82"/><circle cx="353.0" cy="88.0" r="3.2" fill="#fff0aa" opacity="0.82"/><circle cx="393.2" cy="118.8" r="3.2" fill="#fff0aa" opacity="0.82"/><circle cx="424.0" cy="159.0" r="3.2" fill="#fff0aa" opacity="0.82"/><circle cx="443.4" cy="205.8" r="3.2" fill="#fff0aa" opacity="0.82"/></g>
+  <circle cx="256" cy="256" r="186" fill="#050710"/>
+  <circle cx="256" cy="256" r="181" fill="url(#coreBg)"/>
+  <circle cx="256" cy="256" r="168" fill="none" stroke="url(#goldRim)" stroke-width="3.5" opacity="0.88"/>
+  <circle cx="256" cy="256" r="159" fill="none" stroke="#ffea98" stroke-width="1.3" opacity="0.38"/>
+  <g><polygon points="381.9,375.4 386.9,381.9 381.9,388.4 376.9,381.9" fill="#ffe684"/><polygon points="130.1,375.4 135.1,381.9 130.1,388.4 125.1,381.9" fill="#ffe684"/><polygon points="130.1,123.6 135.1,130.1 130.1,136.6 125.1,130.1" fill="#ffe684"/><polygon points="381.9,123.6 386.9,130.1 381.9,136.6 376.9,130.1" fill="#ffe684"/></g>
+  <g transform="translate(256,144)">
+    <path d="M-46,24 L-54,-12 L-24,6 L0,-26 L24,6 L54,-12 L46,24 Z" fill="url(#goldText)" stroke="#4e2c03" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="-46" y="26" width="92" height="11" rx="4" fill="url(#goldText)" stroke="#4e2c03" stroke-width="2"/>
+    <circle cx="0" cy="-29" r="6" fill="#fff8cc"/>
+    <circle cx="-55" cy="-15" r="5" fill="#fff8cc"/>
+    <circle cx="55" cy="-15" r="5" fill="#fff8cc"/>
+  </g>
+  <text x="256" y="280" text-anchor="middle" dominant-baseline="middle"
+        font-family="Georgia, 'Times New Roman', serif" font-weight="900"
+        font-size="116" letter-spacing="2"
+        fill="url(#goldText)" stroke="#4e2a03" stroke-width="4" paint-order="stroke fill">YVN</text>
+  <g transform="translate(256,370)">
+    <line x1="-68" y1="0" x2="-18" y2="0" stroke="url(#goldRim)" stroke-width="3" stroke-linecap="round"/>
+    <line x1="18" y1="0" x2="68" y2="0" stroke="url(#goldRim)" stroke-width="3" stroke-linecap="round"/>
+    <polygon points="0,-11 3.2,-3.2 11,0 3.2,3.2 0,11 -3.2,3.2 -11,0 -3.2,-3.2" fill="#fff2b4"/>
+  </g>
+  <g transform="translate(380,126)">
+    <polygon points="0,-18 4,-4 18,0 4,4 0,18 -4,4 -18,0 -4,-4" fill="#ffffff" opacity="0.92"/>
+  </g>
+</svg>
