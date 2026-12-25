@@ -1,4 +1,4 @@
-﻿name: Deploy static site to GitHub Pages
+name: Deploy static site to GitHub Pages
 
 on:
   push:
@@ -24,7 +24,8 @@ jobs:
           mkdir -p yvnbet/dist
           cp yvnbet/index.html yvnbet/dist/index.html
           cp yvnbet/index.html yvnbet/dist/404.html
-          cp -r yvnbet/public/assets yvnbet/dist/assets
+          [ -d yvnbet/public/assets ] && cp -r yvnbet/public/assets yvnbet/dist/assets || true
+          [ -d yvnbet/bonus/start ] && mkdir -p yvnbet/dist/bonus && cp -r yvnbet/bonus/start yvnbet/dist/bonus/start || true
           [ -d yvnbet/olympus ] && cp -r yvnbet/olympus yvnbet/dist/olympus || true
           [ -d yvnbet/box ] && cp -r yvnbet/box yvnbet/dist/box || true
           [ -f yvnbet/public/favicon.svg ] && cp yvnbet/public/favicon.svg yvnbet/dist/favicon.svg || true
